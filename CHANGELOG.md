@@ -2,6 +2,8 @@
 
 - 1.0.2: Stacked doses start at item use. Loading with psy relief disabled discards saved doses. Medicines
   tagged `i_medical` no longer auto-detect as alcohol. The drunkenness hints explain how net gains and losses are measured.
+  In-game verification (2026-12-05): 6/6 scenarios, 75 checks, zero skips, 1.0.2 live link in `Claude Test`,
+  save `claude_test`, isolated, `AnomalyDX11AVX.exe` (Quark 1.5.2). Run `20261205-023416`.
 - 1.0.1: Yadylin no longer restores psy health (a medicine with alcohol and a drink sound, which the auto-detection
   took for alcohol): listed as `none` in `[psy_relief_items]`. Smokes get `boost_radiation_restore = 0` instead of
   the DLTX key removal `!boost_radiation_restore`: same in game (no radiation restore; a deleted key falls back to

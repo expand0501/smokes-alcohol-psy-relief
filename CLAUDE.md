@@ -74,6 +74,9 @@ In `mod.json`, readme title + history, script header, ltx header, both text file
 - "drinks and radiation item rebalancing" is enabled only in `v31.1 - radiation rework`.
 
 ## Tests
+- 2026-12-05: 1.0.2 live link passed 6/6 scenarios and 75 checks with zero skips in MO2 profile `Claude Test`,
+  save `claude_test`, isolated, `AnomalyDX11AVX.exe` (Quark 1.5.2, modded exes 2026.11.21). Run
+  `20261205-023416`: basics, stack, state, auto, drunk, saveload. Report: `reports/autotest-20261205-023416.txt`.
 - 1.0.2 corrects stacked-dose timing and disabled-save loading, excludes medical items from alcohol auto-detection,
   and clarifies the net-change rule in the MCM hints. See `tests.md` for the regression checks.
 - 1.0.1 built 2026-11-26 (`dist\current\Smokes_and_Alcohol_Psy_Relief_by_Expand_1.0.1.zip`): `yadylin = none`, smokes
