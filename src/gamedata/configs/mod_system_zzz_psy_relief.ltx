@@ -1,4 +1,4 @@
-; Smokes and Alcohol Psy Relief by Expand 1.0.1 (for G.A.M.M.A.)
+; Smokes and Alcohol Psy Relief by Expand 1.0.2 (for G.A.M.M.A.)
 ;
 ; 1) Smokes no longer restore radiation: their boost_radiation_restore is set to 0 (the engine applies a
 ;    booster only when its value is above 0). Not "!boost_radiation_restore": a key deleted with DLTX falls
@@ -18,8 +18,7 @@
 ; 3) Items not listed are detected automatically (MCM option, on by default):
 ;    smoke   = use_sound with "inv_smoke" or required_tool = box_matches, and no boost_telepat_protection
 ;              (joint and marijuana already have their own psy booster and are skipped)
-;    alcohol = eat_alcohol > 0 and a drink (kind = i_drink or a use_sound with "drink"); meds without a drink kind
-;              or sound are skipped (yadylin has a drink sound: listed as "none" below)
+;    alcohol = eat_alcohol > 0 and a drink (kind = i_drink or a use_sound with "drink"), excluding kind = i_medical
 ;    They restore the amounts in [psy_relief_auto]. Their radiation restore (if any) stays: to remove it,
 ;    add a DLTX patch like the ones below for that item.
 

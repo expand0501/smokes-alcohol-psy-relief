@@ -1,5 +1,7 @@
 # Changelog - Smokes and Alcohol Psy Relief by Expand
 
+- 1.0.2: Stacked doses start at item use. Loading with psy relief disabled discards saved doses. Medicines
+  tagged `i_medical` no longer auto-detect as alcohol. The drunkenness hints explain how net gains and losses are measured.
 - 1.0.1: Yadylin no longer restores psy health (a medicine with alcohol and a drink sound, which the auto-detection
   took for alcohol): listed as `none` in `[psy_relief_items]`. Smokes get `boost_radiation_restore = 0` instead of
   the DLTX key removal `!boost_radiation_restore`: same in game (no radiation restore; a deleted key falls back to

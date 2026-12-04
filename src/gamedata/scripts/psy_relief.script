@@ -1,5 +1,5 @@
 --------------------------------------------------------------------------------
--- Smokes and Alcohol Psy Relief by Expand  v1.0.1  (for G.A.M.M.A.)
+-- Smokes and Alcohol Psy Relief by Expand  v1.0.2  (for G.A.M.M.A.)
 --
 -- Smokes restore psy health instead of radiation; alcohol keeps its radiation
 -- restore and also restores psy health. Being drunk boosts psy restore and
@@ -11,17 +11,15 @@
 -- - Other items are detected from their final config (auto-detect option):
 --   smoke = use_sound "inv_smoke" or required_tool box_matches, without an own
 --   psy booster (joint/marijuana have one); alcohol = eat_alcohol > 0 and a
---   drink (kind i_drink or a drink use_sound), so meds with alcohol are skipped.
+--   drink (kind i_drink or a drink use_sound), excluding kind i_medical.
 --   They get the amounts from [psy_relief_auto]. Their radiation restore (if
 --   any) cannot be removed by script.
 -- - On item use the amount (x the kind's MCM preset) is restored gradually over
 --   the item's boost_time. Doses stack.
 -- - Drunkenness = engine alcohol level 0..1 (conditions():GetAlcohol(), modded
---   exes). While drunk: every psy gain is raised by restore_bonus x alcohol and
---   every psy loss is partly given back (protection x alcohol); both from MCM
---   sliders (their presets live in psy_relief_mcm.script), own on/off switch. Works on the
---   measured psy health, so it covers every psy source (hits, fields, stress)
---   without patching the damage balancer or the psy scripts.
+--   exes). Each tick boosts a net psy gain or refunds part of a net loss.
+--   Item doses get their own restore bonus. Both modifiers scale with
+--   drunkenness and the corresponding MCM slider.
 -- - A tick (TICK_MS) runs only while a dose is active or the actor is drunk
 --   (actor_on_update registered on demand); otherwise no per-frame work.
 -- - Psy health goes through arszi_psy.get/change_psy_health (G.A.M.M.A. Psy
@@ -93,7 +91,7 @@ local auto_amount = { smoke = AUTO_SMOKE, alcohol = AUTO_ALCOHOL }
 local doses = {}             -- array of { left = psy amount still to restore, ms = time left }
 local ticking = false
 local next_tick = 0
-local last_tick = 0
+local ticking_since = 0
 local last_psy = nil         -- psy health after our last tick (to measure gains/losses)
 local psy_mod = nil          -- arszi_psy when it has get/change_psy_health
 local has_alcohol_api = false
@@ -205,7 +203,9 @@ local function detect_kind(sec)
 		return "smoke"
 	end
 	local alc = tonumber(SYS_GetParam(2, sec, "eat_alcohol", 0)) or 0
-	if alc > 0 and (SYS_GetParam(0, sec, "kind", "") == "i_drink" or sfind(snd, "drink", 1, true)) then
+	if alc <= 0 then return nil end
+	local kind = SYS_GetParam(0, sec, "kind", "")
+	if kind ~= "i_medical" and (kind == "i_drink" or sfind(snd, "drink", 1, true)) then
 		return "alcohol"
 	end
 	return nil
@@ -295,11 +295,11 @@ end
 --------------------------------------------------------------------------------
 local tick  -- forward
 
-local function start_ticking()
+local function start_ticking(now)
 	if ticking then return end
 	ticking = true
-	last_tick = time_global()
-	next_tick = last_tick + TICK_MS
+	ticking_since = now or time_global()
+	next_tick = ticking_since + TICK_MS
 	last_psy = nil
 	RegisterScriptCallback("actor_on_update", tick)
 end
@@ -316,6 +316,16 @@ local function clear_doses()
 	stop_ticking()
 end
 
+-- Loaded doses begin when the actor starts ticking. New doses begin at item use.
+local function advance_dose(d, now)
+	local elapsed = min(d.ms, max(0, now - (d.updated_at or ticking_since)))
+	local step = d.left * (elapsed / d.ms)
+	d.left = d.left - step
+	d.ms = d.ms - elapsed
+	d.updated_at = now
+	return step
+end
+
 tick = function()
 	local now = time_global()
 	if now < next_tick then return end
@@ -326,9 +336,6 @@ tick = function()
 		clear_doses()
 		return
 	end
-
-	local dt = now - last_tick
-	last_tick = now
 
 	local drunk = drunk_effects_on() and get_drunk(actor) or 0
 	local extra = 0
@@ -346,15 +353,13 @@ tick = function()
 
 	-- doses
 	local n = #doses
-	if n > 0 and dt > 0 then
+	if n > 0 then
 		local total = 0
 		local j = 0
 		for i = 1, n do
 			local d = doses[i]
-			local step = (dt >= d.ms) and d.left or (d.left * dt / d.ms)
-			total = total + step
-			d.left = d.left - step
-			d.ms = d.ms - dt
+			total = total + advance_dose(d, now) + (d.accrued or 0)
+			d.accrued = nil
 			if d.ms > 0 and d.left > 1e-7 then
 				j = j + 1
 				doses[j] = d
@@ -380,15 +385,18 @@ tick = function()
 end
 
 local function add_dose(amount, seconds)
+	local now = time_global()
+	start_ticking(now)
 	local n = #doses
 	if n >= MAX_DOSES then
 		local d = doses[n]
+		-- Account for the old rate before merging. Pay the accrued amount on the next tick.
+		d.accrued = (d.accrued or 0) + advance_dose(d, now)
 		d.left = d.left + amount
 		d.ms = max(d.ms, seconds * 1000)
 	else
-		doses[n + 1] = { left = amount, ms = seconds * 1000 }
+		doses[n + 1] = { left = amount, ms = seconds * 1000, updated_at = now }
 	end
-	start_ticking()
 end
 
 local function actor_on_item_use(obj, sec)
@@ -541,7 +549,9 @@ local function actor_on_first_update()
 	psy_mod = find_psy_module()
 	local actor = db.actor
 	has_alcohol_api = actor and check_alcohol_api(actor) or false
-	if enabled and actor and (#doses > 0 or (drunk_effects_on() and get_drunk(actor) > 0)) then
+	if not enabled then
+		clear_doses()
+	elseif actor and (#doses > 0 or (drunk_effects_on() and get_drunk(actor) > 0)) then
 		start_ticking()
 	end
 	log("loaded: psy health via %s, drunk effects %s, %d doses carried over from the save",
@@ -557,7 +567,7 @@ local function save_state(m_data)
 	local list = {}
 	for i = 1, #doses do
 		local d = doses[i]
-		list[i] = { a = d.left, t = d.ms }
+		list[i] = { a = d.left, t = d.ms, p = d.accrued }
 	end
 	m_data.psy_relief = { v = DATA_VERSION, doses = list }
 end
@@ -572,7 +582,8 @@ local function load_state(m_data)
 		local a = type(e) == "table" and tonumber(e.a)
 		local t = type(e) == "table" and tonumber(e.t)
 		if a and t and a > 0 and t > 0 then
-			doses[#doses + 1] = { left = min(a, 1), ms = t }
+			local accrued = tonumber(e.p)
+			doses[#doses + 1] = { left = min(a, 1), ms = t, accrued = accrued and accrued > 0 and accrued or nil }
 		end
 	end
 end

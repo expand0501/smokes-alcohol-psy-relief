@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="windows-1251"?>
 
-<!-- Smokes and Alcohol Psy Relief by Expand 1.0.1 -->
+<!-- Smokes and Alcohol Psy Relief by Expand 1.0.2 -->
 <string_table>
 	<string id="ui_mcm_menu_psy_relief">
 		<text>Smokes and Alcohol Psy Relief</text>
@@ -66,31 +66,31 @@
 		<text>Drunk psy effects</text>
 	</string>
 	<string id="ui_mcm_psy_relief_drunk_enabled_desc">
-		<text>While you are drunk, psy health restore is raised and part of every psy health loss is given back (settings below). Both grow with how drunk you are: one sip of vodka makes you about 20% drunk. Off: alcohol only restores psy like the other items.</text>
+		<text>Every half second, drunkenness boosts a net psy gain or refunds part of a net loss. Item doses get their own restore bonus. Off: both modifiers are disabled and items restore their base amounts.</text>
 	</string>
 	<string id="ui_mcm_psy_relief_drunk_restore_preset">
 		<text>Drunk: extra psy restore</text>
 	</string>
 	<string id="ui_mcm_psy_relief_drunk_restore_preset_desc">
-		<text>Preset for the slider below. The number is how much faster all psy health restore (items, regeneration, campfires) goes when you are fully drunk: +100% = twice as fast. Tipsy = proportionally less: after one sip of vodka (about 20% drunk) +100% gives +20%.</text>
+		<text>Sets the slider below. At full drunkenness, +100% doubles both the net psy gain over a half-second check and the amount restored by item doses. The bonus scales with drunkenness.</text>
 	</string>
 	<string id="ui_mcm_psy_relief_drunk_restore">
 		<text>Extra psy restore at full drunkenness (%)</text>
 	</string>
 	<string id="ui_mcm_psy_relief_drunk_restore_desc">
-		<text>All psy health restore is raised by this much when you are fully drunk, proportionally less when you are only tipsy. 100 = doubled. 0 = off.</text>
+		<text>Extra restoration at full drunkenness, applied to net psy gains each half second and to item doses separately. The bonus scales with drunkenness. 100 = doubled. 0 = off.</text>
 	</string>
 	<string id="ui_mcm_psy_relief_drunk_protection_preset">
 		<text>Drunk: psy protection</text>
 	</string>
 	<string id="ui_mcm_psy_relief_drunk_protection_preset_desc">
-		<text>Preset for the slider below. The number is the share of every psy health loss that is given back when you are fully drunk: 50% = half of it. Tipsy = proportionally less: after one sip of vodka (about 20% drunk) 50% gives back 10%.</text>
+		<text>Sets the slider below. At full drunkenness, 50% refunds half of any net psy loss over a half-second check. The refund scales with drunkenness.</text>
 	</string>
 	<string id="ui_mcm_psy_relief_drunk_protection">
 		<text>Psy loss given back at full drunkenness (%)</text>
 	</string>
 	<string id="ui_mcm_psy_relief_drunk_protection_desc">
-		<text>This share of every psy health loss (psy attacks, psy fields, stress) is given back when you are fully drunk, proportionally less when you are only tipsy. It does not save you from a single lethal psy hit. 0 = off.</text>
+		<text>Share of the net psy loss refunded each half second at full drunkenness. The refund scales with drunkenness. A lethal hit can still kill before the check. 0 = off.</text>
 	</string>
 	<string id="ui_mcm_lst_psy_relief_dr_light">
 		<text>Light (+50%)</text>

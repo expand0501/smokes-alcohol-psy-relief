@@ -12,7 +12,7 @@ radiation. Alcohol keeps its radiation restore and also restores psy health.
 - Smokes (all cigarettes, the Cuban cigar, tobacco) no longer restore radiation; their other stats stay as they are.
 - Smokes and alcohol restore psy health gradually while the item's effect lasts; several items stack.
 - Smokes and alcohol added by other mods are detected automatically.
-- Being drunk boosts psy restore and gives psy protection.
+- While drunk, each half-second check boosts a net psy gain or refunds part of a net loss. Item doses get a separate restore bonus.
 - Separate strength presets for smokes and alcohol in MCM (Light / Mild / Medium / Potent / Strong).
 - Tooltip row in the item's stats block: how much psy health one use restores.
 - No game file replaced (DLTX), no per-frame work while nothing is being restored and you are sober.
@@ -52,7 +52,7 @@ do not use it commercially and keep the same license.
 - Курево (все сигареты, кубинская сигара, табак) больше не выводит радиацию; остальные его свойства не изменены.
 - Курево и алкоголь постепенно восстанавливают пси-здоровье, пока действует предмет; эффекты складываются.
 - Курево и алкоголь из других модов определяются автоматически.
-- Опьянение усиливает восстановление пси и даёт пси-защиту.
+- Каждые полсекунды опьянение усиливает итоговый прирост пси-здоровья или возвращает часть итоговой потери. Восстановление от предметов получает отдельный бонус.
 - Отдельные пресеты силы для курева и алкоголя в MCM (Слабо / Умеренно / Средне / Крепко / Сильно).
 - Строка в характеристиках предмета: сколько пси-здоровья даёт одно использование.
 - Игровые файлы не заменяются (DLTX), без нагрузки каждый кадр, пока ничего не восстанавливается и вы трезвы.

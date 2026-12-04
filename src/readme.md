@@ -1,4 +1,4 @@
-**Smokes and Alcohol Psy Relief by Expand 1.0.1**
+**Smokes and Alcohol Psy Relief by Expand 1.0.2**
 
 For S.T.A.L.K.E.R. Anomaly G.A.M.M.A. Author: Expand
 
@@ -13,12 +13,12 @@ A smoke break or a drink calms the nerves; it doesn't flush radiation. Smokes no
 - For comparison: calm psy regeneration in G.A.M.M.A. is about 4% per in-game hour.
 - Smokes and alcohol from other mods are detected automatically and restore 5% (smokes) / 7% (alcohol) per use at Medium. Weed (joint, marijuana) and meds with alcohol are not counted. Their radiation restore, if they have one, is not removed.
 - Being drunk (one sip of vodka = about 20% drunk; it wears off over time):
-  - all psy health restore (items, regeneration, campfires, sleep) is raised;
-  - part of every psy health loss (psy attacks, psy fields, stress) is given back. It does not save you from a single lethal psy hit.
+  - every half second, a net psy gain gets a bonus or part of a net psy loss is refunded. Gains and losses within that interval can cancel each other. A lethal hit can still kill before the check.
+  - item doses get their own restoration bonus.
   - At full drunkenness (less when only tipsy). Extra restore presets: Light +50%, Mild +75%, Medium +100%, Potent +150%, Strong +200%. Loss given back presets: Light 30%, Mild 40%, Medium 50%, Potent 60%, Strong 70%. Each preset moves its slider, which can then be fine-tuned (0 = that effect off).
   - Own on/off switch for the drunk effects.
 - Tooltip: a "Psy health restoration" row in the item's stats block (next to effect time, satiety...) shows how much psy health one use restores.
-- Restores still in progress are kept in the save.
+- Restores still in progress are kept in the save and discarded on load if psy relief is disabled.
 - No per-frame work: a twice-per-second check runs only while an item is restoring psy or you are drunk.
 
 **MCM (Smokes and Alcohol Psy Relief tab)**
@@ -32,6 +32,8 @@ Enable, smokes strength (a Marlboro cigarette restores Light 3% / Mild 4% / Medi
 - Safe to add to and remove from an existing save. After removal smokes restore radiation again.
 
 **Version history**
+- 1.0.2: Stacked doses start at item use. Loading with psy relief disabled discards saved doses. Medicines
+  tagged `i_medical` no longer auto-detect as alcohol. The drunkenness hints explain how net gains and losses are measured.
 - 1.0.1: Yadylin (a medicine) no longer counts as alcohol and restores no psy health; smokes' radiation restore is set to 0 explicitly (same effect as before, more robust against other mods).
 - 1.0.0: first public release (same as 0.4.2).
 - 0.4.2: the psy health restore moved from the description into the item's stats block as its own row with the psy icon.

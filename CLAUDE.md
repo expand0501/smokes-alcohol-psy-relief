@@ -33,7 +33,7 @@ In `mod.json`, readme title + history, script header, ltx header, both text file
 ## How it works (keep)
 - Auto-detection on the final config, lazily per section (cache): smoke = `use_sound` contains `inv_smoke` or
   `required_tool = box_matches`, skipped when `boost_telepat_protection > 0` (joint, marijuana); alcohol =
-  `eat_alcohol > 0` and (`kind = i_drink` or a `use_sound` with `drink`) - akvatab / tetanus have
+  `eat_alcohol > 0` and (`kind = i_drink` or a `use_sound` with `drink`), excluding `i_medical` - akvatab / tetanus have
   alcohol but no drink kind or sound and are skipped. Yadylin (`kind = i_medical`, drink sound `inv_drink_flask`,
   `eat_alcohol` 0.45) would match: listed as `none` (Expand, 2026-11-26). Amounts from `[psy_relief_auto]` (smoke 0.05, alcohol 0.07). List kind
   `none` excludes. Detected smokes keep their radiation restore (no Lua way to remove a booster).
@@ -50,7 +50,8 @@ In `mod.json`, readme title + history, script header, ltx header, both text file
 - Restore time = the item's `boost_time` read at game start (real seconds), so other DLTX mods' times count
   (in profile `v31.1 - radiation rework` "drinks and radiation item rebalancing" sets smokes to ~200 s; base GAMMA ~50 s).
 - `actor_on_update` registered only while a dose is active or alcohol > 0.005 (any item with eat_alcohol > 0 starts it), 0.5 s tick. Doses saved in `m_data.psy_relief`
-  (`v`, `doses = {{a, t}}`), cleared on net_destroy and on disable.
+  (`v`, `doses = {{a, t, p}}`, where optional `p` is earned restoration awaiting the next tick after an overflow merge).
+  Clearing occurs on net_destroy, on disable, and when loading with psy relief disabled.
 - Smokes: `boost_radiation_restore = 0` (Expand, 2026-11-26; was `!boost_radiation_restore` up to 1.0.0). The key
   cannot disappear: a DLTX-deleted key falls back to the parent `[booster]` (0.0, xray-monolith `Xr_ini.cpp`
   MergeSections), and `= 0` also wins if a mod ever changes the parent. Value 0 = no booster (`ApplyBooster` needs > 0).
@@ -73,6 +74,8 @@ In `mod.json`, readme title + history, script header, ltx header, both text file
 - "drinks and radiation item rebalancing" is enabled only in `v31.1 - radiation rework`.
 
 ## Tests
+- 1.0.2 corrects stacked-dose timing and disabled-save loading, excludes medical items from alcohol auto-detection,
+  and clarifies the net-change rule in the MCM hints. See `tests.md` for the regression checks.
 - 1.0.1 built 2026-11-26 (`dist\current\Smokes_and_Alcohol_Psy_Relief_by_Expand_1.0.1.zip`): `yadylin = none`, smokes
   `boost_radiation_restore = 0`. Expand confirmed it tested in game (2026-11-26); committed, tagged `v1.0.1`, pushed,
   GitHub Release published 2026-11-26. Runner check `yadylin_none` (basics) expects it; rerun `basics,auto,smoke_dose`

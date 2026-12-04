@@ -3,6 +3,13 @@
 Suite `sapr`: runner `tools\autotest\mod\gamedata\scripts\zzz_claude_autotest_sapr.script` (flag `-claudesapr=`,
 log `F:\Anomaly\appdata\logs\claude_autotest_sapr.log`). Written 2026-11-26.
 
+## 1.0.2 regressions
+
+- `stack`: with drunkenness off, add a dose late in a tick. The first tick must advance it by its own elapsed time. At the 16-dose limit, verify the last dose advances at its old rate up to the merge and the new amount only advances after the merge.
+- `state`: load a save with a dose while the master switch is off, run first update, then enable the mod. The saved dose must be discarded and must not restart. A normal load with the master switch on must still resume the saved dose.
+- `auto`: compare the classification against the final item config. A medicine with a drink sound and positive alcohol must be excluded even without a list entry. Explicit list entries and the behavior with auto-detect off must still work.
+- Check the drunkenness hints in English and Russian. In the `drunk` scenario, equal gains and losses in one interval should produce no net modifier. An item dose should still get its own drunkenness bonus.
+
 ## Results
 - 2026-11-26 `basics` (`reports\autotest-20261126-165054.txt`): 21 PASS / 4 FAIL, all runner bugs (upvalue search
   root, `and false or` in Lua, radiation check too strict for a DLTX-deleted key that inherits 0.0), fixed.
@@ -35,7 +42,7 @@ log `F:\Anomaly\appdata\logs\claude_autotest_sapr.log`). Written 2026-11-26.
 ## Scenarios (all in one launch, save `claude_test`)
 | Scenario | What it proves |
 |---|---|
-| `basics` | loaded, version 1.0.0/0.4.2 (script header + both text files), internals and 6 callbacks found, defaults / presets / auto amounts = runner's copy, item list = ltx (kind, amount, time = boost_time), DLTX: 9 smokes with `boost_radiation_restore` missing or <= 0 (a deleted key inherits `[booster]`'s 0.0), vodka keeps it, psy via `arszi_psy`, alcohol API on, tooltip wrappers, MCM menu (18 entries, defaults, drunk presets 50..200 / 30..70, preset widget), all eng strings, rus ids + cp1251, no tick while idle |
+| `basics` | loaded, version 1.0.2 (script header + both text files), internals and 6 callbacks found, defaults / presets / auto amounts = runner's copy, item list = ltx (kind, amount, time = boost_time), DLTX: 9 smokes with `boost_radiation_restore` missing or <= 0 (a deleted key inherits `[booster]`'s 0.0), vodka keeps it, psy via `arszi_psy`, alcohol API on, tooltip wrappers, MCM menu (18 entries, defaults, drunk presets 50..200 / 30..70, preset widget), all eng strings, rus ids + cp1251, no tick while idle |
 | `smoke_dose` | real cigarette: debug line (5.0%, boost_time, 1 dose), no radiation booster, gradual rate = 5% / boost_time, all 5% delivered, psy rose by that, tick off afterwards |
 | `alcohol` | real vodka, drunk effects off: 8.0%, radiation booster kept, alcohol level rises, exactly 8% delivered, tick off although drunk |
 | `stack` | cigarettes + cigar + Stolichnaya = 3 doses, 27% total; 18 doses -> 16 (last 3 merged); clear_doses |
@@ -45,7 +52,7 @@ log `F:\Anomaly\appdata\logs\claude_autotest_sapr.log`). Written 2026-11-26.
 | `disabled` | master switch off: no dose, nothing restored, stat value 0; on again: dose; off during a dose: cleared, restore stops |
 | `auto` | every config section with use_sound / eat_alcohol / required_tool: mod's detection = runner's copy of the rule (kind, 5% / 7%, time); meds with alcohol (akvatab, tetanus, yadylin, medkit), weed, food never; real use of a detected unlisted item (line says auto-detected); option off: only listed items, cache reset |
 | `tooltip` | stats row in `utils_ui.stats_table.booster` (index 3.5, icon, name, functor), no description line then; re-added after the table is replaced (sec and item tooltip); no table -> description line "+5%"; value per item, 0 for others; restore time in the unit only when it differs; option off |
-| `state` | `load_state` with no data / no doses / junk / bad entries (dropped, amount capped at 1) / 20 doses (-> 16); `save_state` format `{v, doses = {{a, t}}}`; `actor_on_net_destroy` clears doses and tick (direct callback calls) |
+| `state` | `load_state` with no data / no doses / junk / bad entries (dropped, amount capped at 1) / 20 doses (-> 16); `save_state` format `{v, doses = {{a, t, p}}}` with optional accrued healing `p`; `actor_on_net_destroy` clears doses and tick (direct callback calls) |
 | `saveload` | dose active at save (overwrites save `claude_autotest`), after the load: "1 doses carried over", amount left, tick on, restore continues |
 | `no_mcm` | every MCM value missing: mod defaults (debug off: no debug line), a dose still delivers 5% |
 
