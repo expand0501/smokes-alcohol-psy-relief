@@ -1,4 +1,4 @@
-**Smokes and Alcohol Psy Relief by Expand 1.0.2**
+**Smokes and Alcohol Psy Relief by Expand 1.0.3**
 
 For S.T.A.L.K.E.R. Anomaly G.A.M.M.A. Author: Expand
 
@@ -26,12 +26,14 @@ Enable, smokes strength (a Marlboro cigarette restores Light 3% / Mild 4% / Medi
 
 **Requirements and compatibility**
 - Made for G.A.M.M.A. Psy health goes through arszi_psy.script (G.A.M.M.A. Psy rework or Psy Stress Remake); without it the engine's psy health is used.
-- The drunk effects need the drunkenness value of the modded exes (G.A.M.M.A.'s engine, also Quark). Without it they are off (the log says so).
+- Drunk effects use the alcohol level from GAMMA's modded exes, including the 0.9.5 baseline and Quark. The startup log reports whether the engine provides an alcohol getter.
+- MCM 1.7.1 and newer show presets for the two drunk-effect sliders. Older MCM versions show the sliders for manual adjustment.
 - Any position in the load order. The radiation change uses DLTX (mod_system_zzz_psy_relief.ltx), no game file is replaced. It is applied after other DLTX files that change smokes, e.g. "drinks and radiation item rebalancing" (its longer smoke times are kept and used for the psy restore).
 - Other mods can add, change or exclude items: see the comments in mod_system_zzz_psy_relief.ltx.
 - Safe to add to and remove from an existing save. After removal smokes restore radiation again.
 
 **Version history**
+- 1.0.3: Restore drunk effects on GAMMA 0.9.5's baseline engine, start tracking psy changes at the first drink, preserve merged doses through save/load, and show only working drunk controls on older MCM.
 - 1.0.2: Stacked doses start at item use. Loading with psy relief disabled discards saved doses. Medicines
   tagged `i_medical` no longer auto-detect as alcohol. The drunkenness hints explain how net gains and losses are measured.
 - 1.0.1: Yadylin (a medicine) no longer counts as alcohol and restores no psy health; smokes' radiation restore is set to 0 explicitly (same effect as before, more robust against other mods).

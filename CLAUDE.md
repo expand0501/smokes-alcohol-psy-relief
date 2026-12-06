@@ -37,7 +37,8 @@ In `mod.json`, readme title + history, script header, ltx header, both text file
   alcohol but no drink kind or sound and are skipped. Yadylin (`kind = i_medical`, drink sound `inv_drink_flask`,
   `eat_alcohol` 0.45) would match: listed as `none` (Expand, 2026-11-26). Amounts from `[psy_relief_auto]` (smoke 0.05, alcohol 0.07). List kind
   `none` excludes. Detected smokes keep their radiation restore (no Lua way to remove a booster).
-- Drunkenness: `actor:cast_Actor():conditions():GetAlcohol()` (monolith, "demonized"; checked once on first update).
+- Drunkenness uses `actor:cast_Actor():conditions():GetAlcohol()` or `game.get_actor_alcohol()` on the GAMMA 0.9.5
+  baseline. The script selects the reader on first update and takes a fresh psy sample when drunk effects begin.
   Vodka sip +0.195, decay `alcohol_v = -0.00052` (GAMMA actor ltx), smokes have negative eat_alcohol (sober up).
 - Drunk effects work on measured psy health: each tick d = psy - psy after our last change; d < 0 -> give back
   -d * protection * alcohol, d > 0 -> add d * bonus * alcohol; doses x (1 + bonus * alcohol). Covers every psy
@@ -51,6 +52,7 @@ In `mod.json`, readme title + history, script header, ltx header, both text file
   (in profile `v31.1 - radiation rework` "drinks and radiation item rebalancing" sets smokes to ~200 s; base GAMMA ~50 s).
 - `actor_on_update` registered only while a dose is active or alcohol > 0.005 (any item with eat_alcohol > 0 starts it), 0.5 s tick. Doses saved in `m_data.psy_relief`
   (`v`, `doses = {{a, t, p}}`, where optional `p` is earned restoration awaiting the next tick after an overflow merge).
+  A merged slot can hold more than 1.0 pending psy restoration. Save/load preserves that total and its remaining time.
   Clearing occurs on net_destroy, on disable, and when loading with psy relief disabled.
 - Smokes: `boost_radiation_restore = 0` (Expand, 2026-11-26; was `!boost_radiation_restore` up to 1.0.0). The key
   cannot disappear: a DLTX-deleted key falls back to the parent `[booster]` (0.0, xray-monolith `Xr_ini.cpp`
@@ -74,6 +76,8 @@ In `mod.json`, readme title + history, script header, ltx header, both text file
 - "drinks and radiation item rebalancing" is enabled only in `v31.1 - radiation rework`.
 
 ## Tests
+- 1.0.3 fixes the baseline alcohol getter, the first drunk interval, merged dose carryover, and the older MCM
+  controls. LuaJIT 2.0 checks with mocked engine callbacks passed. In-game verification is pending. See `tests.md`.
 - 2026-12-05: 1.0.2 live link passed 6/6 scenarios and 75 checks with zero skips in MO2 profile `Claude Test`,
   save `claude_test`, isolated, `AnomalyDX11AVX.exe` (Quark 1.5.2, modded exes 2026.11.21). Run
   `20261205-023416`: basics, stack, state, auto, drunk, saveload. Report: `reports/autotest-20261205-023416.txt`.

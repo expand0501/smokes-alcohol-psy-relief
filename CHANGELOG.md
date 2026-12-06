@@ -1,5 +1,7 @@
 # Changelog - Smokes and Alcohol Psy Relief by Expand
 
+- 1.0.3: Restore drunk effects on GAMMA 0.9.5's baseline engine. Measure psy changes from the start of drunkenness,
+  preserve merged doses through save/load, and show only working drunk controls on older MCM.
 - 1.0.2: Stacked doses start at item use. Loading with psy relief disabled discards saved doses. Medicines
   tagged `i_medical` no longer auto-detect as alcohol. The drunkenness hints explain how net gains and losses are measured.
   In-game verification (2026-12-05): 6/6 scenarios, 75 checks, zero skips, 1.0.2 live link in `Claude Test`,

@@ -1,5 +1,5 @@
 --------------------------------------------------------------------------------
--- Smokes and Alcohol Psy Relief by Expand  v1.0.2  (for G.A.M.M.A.)
+-- Smokes and Alcohol Psy Relief by Expand  v1.0.3  (for G.A.M.M.A.)
 --
 -- Smokes restore psy health instead of radiation; alcohol keeps its radiation
 -- restore and also restores psy health. Being drunk boosts psy restore and
@@ -16,8 +16,8 @@
 --   any) cannot be removed by script.
 -- - On item use the amount (x the kind's MCM preset) is restored gradually over
 --   the item's boost_time. Doses stack.
--- - Drunkenness = engine alcohol level 0..1 (conditions():GetAlcohol(), modded
---   exes). Each tick boosts a net psy gain or refunds part of a net loss.
+-- - Drunkenness = engine alcohol level 0..1 (conditions():GetAlcohol() or
+--   game.get_actor_alcohol()). Each tick boosts a net psy gain or refunds part of a net loss.
 --   Item doses get their own restore bonus. Both modifiers scale with
 --   drunkenness and the corresponding MCM slider.
 -- - A tick (TICK_MS) runs only while a dose is active or the actor is drunk
@@ -70,6 +70,7 @@ local AUTO_ALCOHOL = 0.07
 local DATA_VERSION = 1
 
 local floor, min, max = math.floor, math.min, math.max
+local huge = math.huge
 local tostring, tonumber, type = tostring, tonumber, type
 local sformat, smatch, sfind, slower = string.format, string.match, string.find, string.lower
 
@@ -92,9 +93,9 @@ local doses = {}             -- array of { left = psy amount still to restore, m
 local ticking = false
 local next_tick = 0
 local ticking_since = 0
-local last_psy = nil         -- psy health after our last tick (to measure gains/losses)
+local last_psy = nil         -- psy health sampled only while the drunk effects are active
 local psy_mod = nil          -- arszi_psy when it has get/change_psy_health
-local has_alcohol_api = false
+local alcohol_reader = nil
 local patched = false
 local orig_item_desc, orig_sec_desc
 
@@ -277,17 +278,38 @@ local function apply_psy(delta, actor)
 	actor:change_psy_health(delta)
 end
 
--- alcohol level 0..1 (modded exes), 0 when not available
-local function get_drunk(actor)
-	if not has_alcohol_api then return 0 end
+local function actor_conditions(actor)
 	local a = actor:cast_Actor()
-	local cond = a and a:conditions()
-	local v = cond and cond:GetAlcohol()
+	return a and a:conditions()
+end
+
+local function read_condition_alcohol(actor)
+	local cond = actor_conditions(actor)
+	return cond and cond:GetAlcohol()
+end
+
+local function read_game_alcohol()
+	return game.get_actor_alcohol()
+end
+
+local function find_alcohol_reader(actor)
+	local cond = actor and actor_conditions(actor)
+	if cond and type(cond.GetAlcohol) == "function" then
+		return read_condition_alcohol
+	end
+	-- GAMMA 0.9.5 exposes the same engine value through this older binding.
+	if game and type(game.get_actor_alcohol) == "function" then
+		return read_game_alcohol
+	end
+end
+
+local function get_drunk(actor)
+	local v = alcohol_reader and alcohol_reader(actor)
 	return (type(v) == "number" and v > DRUNK_MIN) and v or 0
 end
 
 local function drunk_effects_on()
-	return has_alcohol_api and drunk_enabled and (drunk_restore > 0 or drunk_protection > 0)
+	return alcohol_reader and drunk_enabled and (drunk_restore > 0 or drunk_protection > 0)
 end
 
 --------------------------------------------------------------------------------
@@ -302,6 +324,15 @@ local function start_ticking(now)
 	next_tick = ticking_since + TICK_MS
 	last_psy = nil
 	RegisterScriptCallback("actor_on_update", tick)
+end
+
+local function track_drunkenness(actor)
+	if get_drunk(actor) > 0 then
+		start_ticking()
+		if last_psy == nil then last_psy = read_psy(actor) end
+	else
+		last_psy = nil
+	end
 end
 
 local function stop_ticking()
@@ -376,7 +407,7 @@ tick = function()
 		apply_psy(extra, actor)
 		psy = read_psy(actor)
 	end
-	last_psy = psy
+	last_psy = drunk > 0 and psy or nil
 
 	if #doses == 0 and drunk <= 0 then
 		dbg("no dose active and sober: tick off")
@@ -414,9 +445,11 @@ local function actor_on_item_use(obj, sec)
 		dbg("%s used (%s%s): %.1f%% psy health over %.0f s, %d active doses", sec, it.kind,
 			it.auto and ", auto-detected" or "", amount * 100, it.time, #doses)
 	end
-	-- anything with alcohol (also meds) starts the drunk effects
-	if item_alcohol(sec) > 0 and drunk_effects_on() then
-		start_ticking()
+	if drunk_effects_on() then
+		local alcohol = item_alcohol(sec)
+		-- Positive alcohol can arrive after this callback. Keep the first check scheduled.
+		if alcohol > 0 then start_ticking() end
+		if alcohol ~= 0 then track_drunkenness(actor) end
 	end
 end
 
@@ -538,25 +571,21 @@ end
 --------------------------------------------------------------------------------
 -- Callbacks
 --------------------------------------------------------------------------------
-local function check_alcohol_api(actor)
-	local a = actor:cast_Actor()
-	local cond = a and a:conditions()
-	return (cond and cond.GetAlcohol) and true or false
-end
-
 local function actor_on_first_update()
 	apply_options()
 	psy_mod = find_psy_module()
 	local actor = db.actor
-	has_alcohol_api = actor and check_alcohol_api(actor) or false
+	alcohol_reader = find_alcohol_reader(actor)
 	if not enabled then
 		clear_doses()
-	elseif actor and (#doses > 0 or (drunk_effects_on() and get_drunk(actor) > 0)) then
-		start_ticking()
+	elseif actor then
+		if #doses > 0 then start_ticking() end
+		if drunk_effects_on() then track_drunkenness(actor) end
 	end
+	local drunk_status = "OFF (engine has no alcohol getter)"
+	if alcohol_reader then drunk_status = enabled and drunk_effects_on() and "on" or "off (MCM)" end
 	log("loaded: psy health via %s, drunk effects %s, %d doses carried over from the save",
-		psy_mod and "arszi_psy" or "engine (no arszi_psy found)",
-		has_alcohol_api and "on" or "OFF (engine has no GetAlcohol)", #doses)
+		psy_mod and "arszi_psy" or "engine (no arszi_psy found)", drunk_status, #doses)
 end
 
 local function actor_on_net_destroy()
@@ -581,9 +610,9 @@ local function load_state(m_data)
 		local e = list[i]
 		local a = type(e) == "table" and tonumber(e.a)
 		local t = type(e) == "table" and tonumber(e.t)
-		if a and t and a > 0 and t > 0 then
+		if a and t and a > 0 and a < huge and t > 0 and t < huge then
 			local accrued = tonumber(e.p)
-			doses[#doses + 1] = { left = min(a, 1), ms = t, accrued = accrued and accrued > 0 and accrued or nil }
+			doses[#doses + 1] = { left = a, ms = t, accrued = accrued and accrued > 0 and accrued < huge and accrued or nil }
 		end
 	end
 end
@@ -595,8 +624,10 @@ function on_option_change()
 		return
 	end
 	local actor = db.actor
-	if actor and drunk_effects_on() and get_drunk(actor) > 0 then
-		start_ticking()
+	if actor and actor:alive() and drunk_effects_on() then
+		track_drunkenness(actor)
+	else
+		last_psy = nil
 	end
 end
 

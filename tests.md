@@ -3,6 +3,19 @@
 Suite `sapr`: runner `tools\autotest\mod\gamedata\scripts\zzz_claude_autotest_sapr.script` (flag `-claudesapr=`,
 log `F:\Anomaly\appdata\logs\claude_autotest_sapr.log`). Written 2026-11-26.
 
+## 1.0.3 regressions
+
+- `basics`: verify that the engine reader agrees with the actor's alcohol level. Check both presets on MCM 1.7.1+
+  and both sliders with the preset widget unavailable. On stock `G.A.M.M.A`, use the `MT-TEST_2026.5.5` executable.
+- `drunk`: trigger the item-use path with positive alcohol and apply psy damage before the first tick. Verify that
+  it receives the refund. Repeat with a sober dose already ticking and put the damage before the drink. Verify that
+  it receives no refund.
+- `state`: generate a merged slot above 1.0, then round-trip it through the real state callbacks. Verify the amount,
+  duration, and accrued healing. Reject non-finite amounts and durations and discard non-finite accrued healing.
+- Local LuaJIT 2.0 verification executed the shipped scripts with mocked engine and MCM APIs. Both alcohol readers,
+  the missing-reader fallback, drink and MCM transitions, merged saves, malformed saves, and both MCM layouts passed.
+  The in-game runner compiled in LuaJIT 2.0. In-game scenarios remain pending.
+
 ## 1.0.2 regressions
 
 - `stack`: with drunkenness off, add a dose late in a tick. The first tick must advance it by its own elapsed time. At the 16-dose limit, verify the last dose advances at its old rate up to the merge and the new amount only advances after the merge.
@@ -52,7 +65,7 @@ log `F:\Anomaly\appdata\logs\claude_autotest_sapr.log`). Written 2026-11-26.
 | `disabled` | master switch off: no dose, nothing restored, stat value 0; on again: dose; off during a dose: cleared, restore stops |
 | `auto` | every config section with use_sound / eat_alcohol / required_tool: mod's detection = runner's copy of the rule (kind, 5% / 7%, time); meds with alcohol (akvatab, tetanus, yadylin, medkit), weed, food never; real use of a detected unlisted item (line says auto-detected); option off: only listed items, cache reset |
 | `tooltip` | stats row in `utils_ui.stats_table.booster` (index 3.5, icon, name, functor), no description line then; re-added after the table is replaced (sec and item tooltip); no table -> description line "+5%"; value per item, 0 for others; restore time in the unit only when it differs; option off |
-| `state` | `load_state` with no data / no doses / junk / bad entries (dropped, amount capped at 1) / 20 doses (-> 16); `save_state` format `{v, doses = {{a, t, p}}}` with optional accrued healing `p`; `actor_on_net_destroy` clears doses and tick (direct callback calls) |
+| `state` | `load_state` with missing / malformed data or more than 16 doses; `save_state` round trip for merged amounts above 1.0; optional accrued healing `p`; `actor_on_net_destroy` clears doses and tick (direct callback calls) |
 | `saveload` | dose active at save (overwrites save `claude_autotest`), after the load: "1 doses carried over", amount left, tick on, restore continues |
 | `no_mcm` | every MCM value missing: mod defaults (debug off: no debug line), a dose still delivers 5% |
 
