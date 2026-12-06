@@ -77,7 +77,8 @@ In `mod.json`, readme title + history, script header, ltx header, both text file
 
 ## Tests
 - 1.0.3 fixes the baseline alcohol getter, the first drunk interval, merged dose carryover, and the older MCM
-  controls. LuaJIT 2.0 checks with mocked engine callbacks passed. In-game verification is pending. See `tests.md`.
+  controls. LuaJIT 2.0 checks with mocked engine callbacks passed. Expand confirmed the build in game on 2026-12-06.
+  See `tests.md`.
 - 2026-12-05: 1.0.2 live link passed 6/6 scenarios and 75 checks with zero skips in MO2 profile `Claude Test`,
   save `claude_test`, isolated, `AnomalyDX11AVX.exe` (Quark 1.5.2, modded exes 2026.11.21). Run
   `20261205-023416`: basics, stack, state, auto, drunk, saveload. Report: `reports/autotest-20261205-023416.txt`.

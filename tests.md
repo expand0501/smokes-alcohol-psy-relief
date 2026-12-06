@@ -14,7 +14,8 @@ log `F:\Anomaly\appdata\logs\claude_autotest_sapr.log`). Written 2026-11-26.
   duration, and accrued healing. Reject non-finite amounts and durations and discard non-finite accrued healing.
 - Local LuaJIT 2.0 verification executed the shipped scripts with mocked engine and MCM APIs. Both alcohol readers,
   the missing-reader fallback, drink and MCM transitions, merged saves, malformed saves, and both MCM layouts passed.
-  The in-game runner compiled in LuaJIT 2.0. In-game scenarios remain pending.
+  The in-game runner compiled in LuaJIT 2.0. Expand confirmed the build in game on 2026-12-06. The automated
+  in-game scenarios for this version remain pending.
 
 ## 1.0.2 regressions
 
