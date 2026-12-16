@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
+  <moduleName>Smokes and Alcohol Psy Relief 1.1.0</moduleName>
+  <requiredInstallFiles>
+    <folder source="gamedata" destination="gamedata" priority="0" />
+    <file source="readme.md" destination="readme.md" priority="0" />
+  </requiredInstallFiles>
+  <installSteps order="Explicit">
+    <installStep name="Smokes and Alcohol Psy Relief">
+      <optionalFileGroups order="Explicit">
+        <group name="Options" type="SelectAny">
+          <plugins order="Explicit">
+            <plugin name="Icons for Kos GRIP">
+              <description>Only with Kos' GRIP v1.6: redraws the badges on cigarette, tobacco, vodka and beer icons to show psy health. Icon art by Kos.
+
+Только с Kos' GRIP v1.6: значки на иконках сигарет, табака, водки и пива показывают пси-здоровье. Арт иконок - Kos.</description>
+              <files>
+                <folder source="01 GRIP icons\gamedata" destination="gamedata" priority="1" />
+              </files>
+              <typeDescriptor>
+                <type name="Optional" />
+              </typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+      </optionalFileGroups>
+    </installStep>
+  </installSteps>
+</config>

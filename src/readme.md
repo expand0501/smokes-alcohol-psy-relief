@@ -1,4 +1,4 @@
-**Smokes and Alcohol Psy Relief by Expand 1.0.3**
+**Smokes and Alcohol Psy Relief by Expand 1.1.0**
 
 For S.T.A.L.K.E.R. Anomaly G.A.M.M.A. Author: Expand
 
@@ -21,6 +21,9 @@ A smoke break or a drink calms the nerves; it doesn't flush radiation. Smokes no
 - Restores still in progress are kept in the save and discarded on load if psy relief is disabled.
 - No per-frame work: a twice-per-second check runs only while an item is restoring psy or you are drunk.
 
+**Installer option: icons for Kos' GRIP**
+Only if you use Kos' GRIP v1.6 (buff badges on item icons): cigarettes and tobacco show a psy badge instead of the radiation one, vodka and beer get a psy badge added. Icon art: edited copies of Kos' GRIP icons (Kos).
+
 **MCM (Smokes and Alcohol Psy Relief tab)**
 Enable, smokes strength (a Marlboro cigarette restores Light 3% / Mild 4% / Medium 5% / Potent 6.5% / Strong 8%), alcohol strength (a sip of Stolichnaya: 6 / 8 / 10 / 13 / 16%; other items in the same proportion), detect items from other mods, drunk psy effects on/off, drunk extra psy restore (preset + slider), drunk psy protection (preset + slider), tooltip line, debug log.
 
@@ -33,6 +36,7 @@ Enable, smokes strength (a Marlboro cigarette restores Light 3% / Mild 4% / Medi
 - Safe to add to and remove from an existing save. After removal smokes restore radiation again.
 
 **Version history**
+- 1.1.0: installer (FOMOD) with an optional icon patch for Kos' GRIP (was the separate "Psy Relief GRIP Icons Patch"). No gameplay change.
 - 1.0.3: Restore drunk effects on GAMMA 0.9.5's baseline engine, start tracking psy changes at the first drink, preserve merged doses through save/load, and show only working drunk controls on older MCM.
 - 1.0.2: Stacked doses start at item use. Loading with psy relief disabled discards saved doses. Medicines
   tagged `i_medical` no longer auto-detect as alcohol. The drunkenness hints explain how net gains and losses are measured.

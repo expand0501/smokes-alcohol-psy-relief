@@ -1,5 +1,7 @@
 # Changelog - Smokes and Alcohol Psy Relief by Expand
 
+- 1.1.0: installer (FOMOD) with an optional icon patch for Kos' GRIP (was "Psy Relief GRIP Icons Patch" 0.1.0).
+  No gameplay change. Not tested in game.
 - 1.0.3: Restore drunk effects on GAMMA 0.9.5's baseline engine. Measure psy changes from the start of drunkenness,
   preserve merged doses through save/load, and show only working drunk controls on older MCM.
   Expand confirmed the build in game on 2026-12-06.
