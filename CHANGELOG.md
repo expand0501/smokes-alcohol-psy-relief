@@ -1,5 +1,16 @@
 # Changelog - Smokes and Alcohol Psy Relief by Expand
 
+- 1.2.0: balance update.
+  - Smokes restore more psy health at Medium: Marlboro 5 -> 7%, Lucky Strike 6 -> 8%, Russian brand 4 -> 6%, Soviet
+    cigarettes 8 / 9 / 10 -> 10 / 11 / 12%, Cuban cigar 12 -> 16%, Russian tobacco 9 -> 11%, hand-rolling tobacco
+    8 -> 10%, detected smokes from other mods 5 -> 7%.
+  - Alcohol: Nemiroff 8 -> 7%, Stolichnaya 10 -> 9%, metal flask 8 -> 7%, beer 5 -> 6%. Putinka stays at 7%.
+  - The metal flask restores psy over a fixed 60 seconds. In base G.A.M.M.A. its effect lasts 30 minutes, and the
+    psy restore was spread over all of it.
+  - Drunk extra psy restore: presets +25 / 50 / 75 / 100 / 150% (were +50 / 75 / 100 / 150 / 200%), default +75%.
+    Two quick bottles of vodka are no longer a full heal at Medium.
+  - Saved MCM values stay. To get the new drunk restore, select its preset again and press Accept.
+  - Readme: corrected the note on natural psy regeneration (with and without Psy Stress Remake).
 - 1.1.0: installer (FOMOD) with an optional icon patch for Kos' GRIP (was "Psy Relief GRIP Icons Patch" 0.1.0).
   No gameplay change. Not tested in game.
 - 1.0.3: Restore drunk effects on GAMMA 0.9.5's baseline engine. Measure psy changes from the start of drunkenness,

@@ -1,4 +1,4 @@
-; Smokes and Alcohol Psy Relief by Expand 1.1.0 (for G.A.M.M.A.)
+; Smokes and Alcohol Psy Relief by Expand 1.2.0 (for G.A.M.M.A.)
 ;
 ; 1) Smokes no longer restore radiation: their boost_radiation_restore is set to 0 (the engine applies a
 ;    booster only when its value is above 0). Not "!boost_radiation_restore": a key deleted with DLTX falls
@@ -51,25 +51,26 @@ boost_radiation_restore = 0
 
 [psy_relief_items]
 ; smokes (per use; packs and tobacco have 3 uses, the Cuban cigar 1; cigar1..3 are Soviet cigarettes)
-cigarettes           = smoke, 0.05
-cigarettes_lucky     = smoke, 0.06
-cigarettes_russian   = smoke, 0.04
-cigar                = smoke, 0.12
-cigar1               = smoke, 0.08
-cigar2               = smoke, 0.09
-cigar3               = smoke, 0.10
-tobacco              = smoke, 0.09
-hand_rolling_tobacco = smoke, 0.08
+cigarettes           = smoke, 0.07
+cigarettes_lucky     = smoke, 0.08
+cigarettes_russian   = smoke, 0.06
+cigar                = smoke, 0.16
+cigar1               = smoke, 0.10
+cigar2               = smoke, 0.11
+cigar3               = smoke, 0.12
+tobacco              = smoke, 0.11
+hand_rolling_tobacco = smoke, 0.10
 ; alcohol (per use; bottles have 3 uses, beer 1)
-vodka                = alcohol, 0.08
+vodka                = alcohol, 0.07
 vodka2               = alcohol, 0.07
-vodka_quality        = alcohol, 0.10
-bottle_metal         = alcohol, 0.08
-beer                 = alcohol, 0.05
+vodka_quality        = alcohol, 0.09
+; own restore time: G.A.M.M.A. Medications Balance sets the metal flask's boost_time to 1800 s
+bottle_metal         = alcohol, 0.07, 60
+beer                 = alcohol, 0.06
 ; never: a medicine that the auto-detection would take for alcohol (eat_alcohol + a drink sound)
 yadylin              = none
 
 [psy_relief_auto]
 ; psy health per use at the "Medium" preset for auto-detected items
-smoke                = 0.05
+smoke                = 0.07
 alcohol              = 0.07

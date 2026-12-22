@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="windows-1251"?>
 
-<!-- Smokes and Alcohol Psy Relief by Expand 1.1.0 -->
+<!-- Smokes and Alcohol Psy Relief by Expand 1.2.0 -->
 <string_table>
 	<string id="ui_mcm_menu_psy_relief">
 		<text>Smokes and Alcohol Psy Relief</text>
@@ -28,13 +28,13 @@
 		<text>Smokes: psy restore</text>
 	</string>
 	<string id="ui_mcm_psy_relief_smoke_preset_desc">
-		<text>How much psy health smokes restore. One Marlboro cigarette restores: Light 3%, Mild 4%, Medium 5%, Potent 6.5%, Strong 8% of psy health. Other smokes change in the same proportion (a Cuban cigar gives 12% at Medium). Applies to the next smoke.</text>
+		<text>How much psy health smokes restore. One Marlboro cigarette restores: Light 4.2%, Mild 5.6%, Medium 7%, Potent 9.1%, Strong 11.2% of psy health. Other smokes change in the same proportion (a Cuban cigar gives 16% at Medium). Applies to the next smoke.</text>
 	</string>
 	<string id="ui_mcm_psy_relief_alcohol_preset">
 		<text>Alcohol: psy restore</text>
 	</string>
 	<string id="ui_mcm_psy_relief_alcohol_preset_desc">
-		<text>How much psy health alcohol restores. One sip of Stolichnaya vodka restores: Light 6%, Mild 8%, Medium 10%, Potent 13%, Strong 16% of psy health. Other drinks change in the same proportion (a beer gives 5% at Medium). Applies to the next drink.</text>
+		<text>How much psy health alcohol restores. One sip of Stolichnaya vodka restores: Light 5.4%, Mild 7.2%, Medium 9%, Potent 11.7%, Strong 14.4% of psy health. Other drinks change in the same proportion (a beer gives 6% at Medium). Applies to the next drink.</text>
 	</string>
 	<string id="ui_mcm_lst_psy_relief_light">
 		<text>Light</text>
@@ -56,7 +56,7 @@
 		<text>Detect smokes and alcohol from other mods</text>
 	</string>
 	<string id="ui_mcm_psy_relief_auto_detect_desc">
-		<text>Smokes and alcohol added by other mods also restore psy health: smokes 5%, alcohol 7% per use at Medium. Their radiation restore, if they have one, is not removed.</text>
+		<text>Smokes and alcohol added by other mods also restore psy health: smokes 7%, alcohol 7% per use at Medium. Their radiation restore, if they have one, is not removed.</text>
 	</string>
 
 	<string id="ui_mcm_psy_relief_drunk_title">
@@ -93,19 +93,19 @@
 		<text>Share of the net psy loss refunded each half second at full drunkenness. The refund scales with drunkenness. A lethal hit can still kill before the check. 0 = off.</text>
 	</string>
 	<string id="ui_mcm_lst_psy_relief_dr_light">
-		<text>Light (+50%)</text>
+		<text>Light (+25%)</text>
 	</string>
 	<string id="ui_mcm_lst_psy_relief_dr_mild">
-		<text>Mild (+75%)</text>
+		<text>Mild (+50%)</text>
 	</string>
 	<string id="ui_mcm_lst_psy_relief_dr_medium">
-		<text>Medium (+100%)</text>
+		<text>Medium (+75%)</text>
 	</string>
 	<string id="ui_mcm_lst_psy_relief_dr_potent">
-		<text>Potent (+150%)</text>
+		<text>Potent (+100%)</text>
 	</string>
 	<string id="ui_mcm_lst_psy_relief_dr_strong">
-		<text>Strong (+200%)</text>
+		<text>Strong (+150%)</text>
 	</string>
 	<string id="ui_mcm_lst_psy_relief_dp_light">
 		<text>Light (30%)</text>

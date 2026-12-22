@@ -20,22 +20,24 @@ In `mod.json`, readme title + history, script header, ltx header, both text file
 - Being drunk boosts psy restore and gives psy protection (Expand, 2026-11-14), linear with the alcohol level.
   0.4.0 (Expand): own on/off switch; two sliders (restore 0-300%, protection 0-90%), each moved by its own
   preset (MCM "preset" widget like Psy Stress Remake, presets defined in psy_relief_mcm.script, script reads only
-  the sliders). Restore Light..Strong +50/+75/+100/+150/+200%, protection 30/40/50/60/70%, Medium default;
+  the sliders). Restore Light..Strong +25/+50/+75/+100/+150% (1.2.0), protection 30/40/50/60/70%, Medium default;
   the values are part of the preset names.
 - Smokes/alcohol from other mods are detected automatically (Expand asked for this).
 - Gradual restore by script (not `boost_telepat_protection`: one booster per type, a smoke would cancel Psy-Block).
 - Two MCM dropdowns (smokes, alcohol), 5 presets each: Light 0.6 / Mild 0.8 / Medium 1.0 / Potent 1.3 /
   Strong 1.6 (Expand asked for two in-between steps around Light-Medium-Strong). Text keys, not numbers.
-- Medium amounts per use: Marlboro 5, Lucky 6, Russian 4, Soviet (cigar1..3) 8/9/10, Cuban cigar 12, Russian
-  tobacco 9, hand-rolling 8; Nemiroff 8, Putinka 7, Stolichnaya 10, metal bottle 8, beer 5 (% psy health).
-  Scaled roughly by price. Calm regen in GAMMA ~4%/in-game hour.
+- Medium amounts per use (1.2.0, Expand 2026-12-22): Marlboro 7, Lucky 8, Russian 6, Soviet (cigar1..3) 10/11/12, Cuban
+  cigar 16, Russian tobacco 11, hand-rolling 10; Nemiroff 7, Putinka 7, Stolichnaya 9, metal flask 7 over a fixed 60 s
+  (base GAMMA `boost_time` 1800), beer 6 (% psy health). Item prices are out of scope. Reasoning: `docs/history.md`, "1.2.0 balance".
+- Calm regen: Psy Stress Remake 4.3 %/in-game hour (10 real min); base Psy rework ~17 %/real minute (calculated), so the
+  mod matters mainly with Psy Stress Remake.
 
 ## How it works (keep)
 - Auto-detection on the final config, lazily per section (cache): smoke = `use_sound` contains `inv_smoke` or
   `required_tool = box_matches`, skipped when `boost_telepat_protection > 0` (joint, marijuana); alcohol =
   `eat_alcohol > 0` and (`kind = i_drink` or a `use_sound` with `drink`), excluding `i_medical` - akvatab / tetanus have
   alcohol but no drink kind or sound and are skipped. Yadylin (`kind = i_medical`, drink sound `inv_drink_flask`,
-  `eat_alcohol` 0.45) would match: listed as `none` (Expand, 2026-11-26). Amounts from `[psy_relief_auto]` (smoke 0.05, alcohol 0.07). List kind
+  `eat_alcohol` 0.45) would match: listed as `none` (Expand, 2026-11-26). Amounts from `[psy_relief_auto]` (smoke 0.07, alcohol 0.07). List kind
   `none` excludes. Detected smokes keep their radiation restore (no Lua way to remove a booster).
 - Drunkenness uses `actor:cast_Actor():conditions():GetAlcohol()` or `game.get_actor_alcohol()` on the GAMMA 0.9.5
   baseline. The script selects the reader on first update and takes a fresh psy sample when drunk effects begin.
@@ -76,6 +78,7 @@ In `mod.json`, readme title + history, script header, ltx header, both text file
 - "drinks and radiation item rebalancing" is enabled only in `v31.1 - radiation rework`.
 
 ## Open items
+- 1.2.0 values are calculated, not tested in game. The `sapr` autotest has the new values, not run yet.
 - 0.1.0 built, not tested in game. Check: log `[PsyRelief] 14 listed items restore psy health` (0.2.0 text) and
   `loaded: psy health via arszi_psy`; smokes show no radiation row; psy rises while smoking (debug log).
 - Not checked yet: DLTX `!key` removal really drops the radiation booster in game; tooltip under UI Rework.

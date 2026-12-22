@@ -1,5 +1,5 @@
 --------------------------------------------------------------------------------
--- Smokes and Alcohol Psy Relief by Expand  v1.1.0  (for G.A.M.M.A.)
+-- Smokes and Alcohol Psy Relief by Expand  v1.2.0  (for G.A.M.M.A.)
 --
 -- Smokes restore psy health instead of radiation; alcohol keeps its radiation
 -- restore and also restores psy health. Being drunk boosts psy restore and
@@ -44,7 +44,7 @@ local defaults = {
 	alcohol_preset   = "medium",
 	auto_detect      = true,
 	drunk_enabled    = true,
-	drunk_restore    = 100,   -- % extra psy restore at full drunkenness (slider, moved by its MCM preset)
+	drunk_restore    = 75,    -- % extra psy restore at full drunkenness (slider, moved by its MCM preset)
 	drunk_protection = 50,    -- % of psy loss given back at full drunkenness (slider, moved by its MCM preset)
 	tooltip          = true,
 	debug            = false,
@@ -65,7 +65,7 @@ local MIN_TIME = 1           -- seconds
 local MAX_DOSES = 16         -- more doses at once are merged into the last one
 local DRUNK_MIN = 0.005      -- alcohol level below this counts as sober
 local MAX_PROTECTION = 0.9
-local AUTO_SMOKE = 0.05      -- fallbacks when [psy_relief_auto] is missing
+local AUTO_SMOKE = 0.07      -- fallbacks when [psy_relief_auto] is missing
 local AUTO_ALCOHOL = 0.07
 local DATA_VERSION = 1
 

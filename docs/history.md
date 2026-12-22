@@ -39,3 +39,14 @@ New entries: a dated section at the end. Read only when a task needs the past.
   wrong. Same in base GAMMA (inference: vanilla sound + base GAMMA's Medications Balance). Fix idea (new version,
   Expand decides): in `detect_kind` return nil for `kind = i_medical` (or: alcohol only with `kind = i_drink`, or no
   kind and a drink sound); and/or `yadylin = none` in `[psy_relief_items]`. The runner's `auto_skips` check then passes.
+
+## 1.2.0 balance
+2026-12-22. Calculated from the code, not measured in game. % psy health; sips 6 s apart; Psy Stress Remake (PSR) on Harsh / Steady.
+
+- Engine alcohol decays 0.00052 per game second = 0.0031 per real second: one sip (0.195) lasts about a minute, a bottle (peak 0.55) three.
+- PSR daytime drain 1.73 % per real minute, twice that at night.
+- Two bottles of Nemiroff, strength and drunk restore on the same preset, Light..Strong: 41 / 62 / 88 / 140 / 204 before,
+  30 / 47 / 68 / 100 / 151 now. At Medium: Putinka 73 -> 65, Stolichnaya 108 -> 86.
+- One Marlboro over 208 s ("drinks and radiation item rebalancing") minus daytime drain: Medium -1.0 -> +1.0; new presets
+  -1.8 / -0.4 / +1.0 / +3.1 / +5.2. Medium on PSR Brutal -0.5, Nightmare -4.3.
+- Two packs at Medium, before drain: Marlboro 42, best Soviet cigarettes 72. Smokes have no blur, so they stay below vodka.

@@ -1,4 +1,4 @@
-**Smokes and Alcohol Psy Relief by Expand 1.1.0**
+**Smokes and Alcohol Psy Relief by Expand 1.2.0**
 
 For S.T.A.L.K.E.R. Anomaly G.A.M.M.A. Author: Expand
 
@@ -8,14 +8,14 @@ A smoke break or a drink calms the nerves; it doesn't flush radiation. Smokes no
 - Smokes (all cigarettes, the Cuban cigar, Russian and hand-rolling tobacco) no longer restore radiation. Their other stats (health, thirst, hunger, sleepiness, alcohol) stay as they are.
 - Smokes and alcohol (all vodkas and beer) restore psy health gradually while the item's effect lasts (its boost time). Several items stack.
 - Psy health per use at the Medium preset:
-  - Marlboro 5%, Lucky Strike 6%, Russian brand 4%, Soviet cigarettes 8 / 9 / 10%, Cuban cigar 12%, Russian tobacco 9%, hand-rolling tobacco 8%.
-  - Nemiroff 8%, Putinka 7%, Stolichnaya 10%, vodka in a metal bottle 8%, beer 5%.
-- For comparison: calm psy regeneration in G.A.M.M.A. is about 4% per in-game hour.
-- Smokes and alcohol from other mods are detected automatically and restore 5% (smokes) / 7% (alcohol) per use at Medium. Weed (joint, marijuana) and meds with alcohol are not counted. Their radiation restore, if they have one, is not removed.
+  - Marlboro 7%, Lucky Strike 8%, Russian brand 6%, Soviet cigarettes 10 / 11 / 12%, Cuban cigar 16%, Russian tobacco 11%, hand-rolling tobacco 10%.
+  - Nemiroff 7%, Putinka 7%, Stolichnaya 9%, vodka in a metal flask 7% (always over 60 seconds), beer 6%.
+- Best used with Psy Stress Remake, where calm psy regeneration is about 4% per in-game hour (10 real minutes) and stress drains psy health. G.A.M.M.A. alone (Psy rework) already regenerates about 17% per real minute, so there the restore from smokes and drinks matters little.
+- Smokes and alcohol from other mods are detected automatically and restore 7% (smokes) / 7% (alcohol) per use at Medium. Weed (joint, marijuana) and meds with alcohol are not counted. Their radiation restore, if they have one, is not removed.
 - Being drunk (one sip of vodka = about 20% drunk; it wears off over time):
   - every half second, a net psy gain gets a bonus or part of a net psy loss is refunded. Gains and losses within that interval can cancel each other. A lethal hit can still kill before the check.
   - item doses get their own restoration bonus.
-  - At full drunkenness (less when only tipsy). Extra restore presets: Light +50%, Mild +75%, Medium +100%, Potent +150%, Strong +200%. Loss given back presets: Light 30%, Mild 40%, Medium 50%, Potent 60%, Strong 70%. Each preset moves its slider, which can then be fine-tuned (0 = that effect off).
+  - At full drunkenness (less when only tipsy). Extra restore presets: Light +25%, Mild +50%, Medium +75%, Potent +100%, Strong +150%. Loss given back presets: Light 30%, Mild 40%, Medium 50%, Potent 60%, Strong 70%. Each preset moves its slider, which can then be fine-tuned (0 = that effect off).
   - Own on/off switch for the drunk effects.
 - Tooltip: a "Psy health restoration" row in the item's stats block (next to effect time, satiety...) shows how much psy health one use restores.
 - Restores still in progress are kept in the save and discarded on load if psy relief is disabled.
@@ -25,7 +25,7 @@ A smoke break or a drink calms the nerves; it doesn't flush radiation. Smokes no
 Only if you use Kos' GRIP v1.6 (buff badges on item icons): cigarettes and tobacco show a psy badge instead of the radiation one, vodka and beer get a psy badge added. Icon art: edited copies of Kos' GRIP icons (Kos).
 
 **MCM (Smokes and Alcohol Psy Relief tab)**
-Enable, smokes strength (a Marlboro cigarette restores Light 3% / Mild 4% / Medium 5% / Potent 6.5% / Strong 8%), alcohol strength (a sip of Stolichnaya: 6 / 8 / 10 / 13 / 16%; other items in the same proportion), detect items from other mods, drunk psy effects on/off, drunk extra psy restore (preset + slider), drunk psy protection (preset + slider), tooltip line, debug log.
+Enable, smokes strength (a Marlboro cigarette restores Light 4.2% / Mild 5.6% / Medium 7% / Potent 9.1% / Strong 11.2%), alcohol strength (a sip of Stolichnaya: 5.4 / 7.2 / 9 / 11.7 / 14.4%; other items in the same proportion), detect items from other mods, drunk psy effects on/off, drunk extra psy restore (preset + slider), drunk psy protection (preset + slider), tooltip line, debug log.
 
 **Requirements and compatibility**
 - Made for G.A.M.M.A. Psy health goes through arszi_psy.script (G.A.M.M.A. Psy rework or Psy Stress Remake); without it the engine's psy health is used.
@@ -36,6 +36,7 @@ Enable, smokes strength (a Marlboro cigarette restores Light 3% / Mild 4% / Medi
 - Safe to add to and remove from an existing save. After removal smokes restore radiation again.
 
 **Version history**
+- 1.2.0: balance update. Smokes restore more psy health (Marlboro 5% -> 7%, Cuban cigar 12% -> 16%), vodka slightly less (Nemiroff 8% -> 7%, Stolichnaya 10% -> 9%), beer 5% -> 6%, detected smokes from other mods 5% -> 7%. Being drunk adds less psy restore: presets +25 / 50 / 75 / 100 / 150% (were +50 / 75 / 100 / 150 / 200%), default +75%, so two quick bottles of vodka are no longer a full heal at Medium. The metal flask restores psy over 60 seconds (in G.A.M.M.A. it took 30 minutes). Saved MCM values stay: to get the new drunk restore, select its preset again and press Accept.
 - 1.1.0: installer (FOMOD) with an optional icon patch for Kos' GRIP (was the separate "Psy Relief GRIP Icons Patch"). No gameplay change.
 - 1.0.3: Restore drunk effects on GAMMA 0.9.5's baseline engine, start tracking psy changes at the first drink, preserve merged doses through save/load, and show only working drunk controls on older MCM.
 - 1.0.2: Stacked doses start at item use. Loading with psy relief disabled discards saved doses. Medicines

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
-  <moduleName>Smokes and Alcohol Psy Relief 1.1.0</moduleName>
+  <moduleName>Smokes and Alcohol Psy Relief 1.2.0</moduleName>
   <requiredInstallFiles>
     <folder source="gamedata" destination="gamedata" priority="0" />
     <file source="readme.md" destination="readme.md" priority="0" />
