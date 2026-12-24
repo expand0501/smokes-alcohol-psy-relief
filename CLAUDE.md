@@ -8,7 +8,7 @@ Radiation FX Overhaul). Shipped readme: `src/readme.md`.
 - `src/gamedata/scripts/psy_relief.script`: all logic (log tag `[PsyRelief]`).
 - `src/gamedata/scripts/psy_relief_mcm.script`: MCM menu (id `psy_relief`, single page).
 - `src/gamedata/configs/mod_system_zzz_psy_relief.ltx`: DLTX `!boost_radiation_restore` on the 9 smokes +
-  `[psy_relief_items]` (item = kind, amount at Medium[, seconds]).
+  `[psy_relief_items]` (item = kind, amount on Normal[, seconds]).
 - `src/gamedata/configs/text/{eng,rus}/st_psy_relief.xml`: strings (rus = Windows-1251).
 
 ## Version
@@ -18,15 +18,13 @@ In `mod.json`, readme title + history, script header, ltx header, both text file
 - Smokes: radiation restore removed, psy restore added; their other stats untouched.
 - Alcohol: keep radiation restore as is, add psy restore.
 - Being drunk boosts psy restore and gives psy protection (Expand, 2026-11-14), linear with the alcohol level.
-  0.4.0 (Expand): own on/off switch; two sliders (restore 0-300%, protection 0-90%), each moved by its own
-  preset (MCM "preset" widget like Psy Stress Remake, presets defined in psy_relief_mcm.script, script reads only
-  the sliders). Restore Light..Strong +25/+50/+75/+100/+150% (1.2.0), protection 30/40/50/60/70%, Medium default;
-  the values are part of the preset names.
+  Own on/off switch.
 - Smokes/alcohol from other mods are detected automatically (Expand asked for this).
 - Gradual restore by script (not `boost_telepat_protection`: one booster per type, a smoke would cancel Psy-Block).
-- Two MCM dropdowns (smokes, alcohol), 5 presets each: Light 0.6 / Mild 0.8 / Medium 1.0 / Potent 1.3 /
-  Strong 1.6 (Expand asked for two in-between steps around Light-Medium-Strong). Text keys, not numbers.
-- Medium amounts per use (1.2.0, Expand 2026-12-22): Marlboro 7, Lucky 8, Russian 6, Soviet (cigar1..3) 10/11/12, Cuban
+- One balance preset Easy / Normal / Hard (1.3.0, Expand 2026-12-24) sets smokes, alcohol, drunk restore and drunk protection;
+  sliders behind "Custom balance" (model: S.T.I.M.). Numbers: `docs/notes.md`, "Balance preset". Tables `defaults` and
+  `presets` are globals of `psy_relief.script`; the MCM page reads them.
+- Normal amounts per use (1.2.0, Expand 2026-12-22): Marlboro 7, Lucky 8, Russian 6, Soviet (cigar1..3) 10/11/12, Cuban
   cigar 16, Russian tobacco 11, hand-rolling 10; Nemiroff 7, Putinka 7, Stolichnaya 9, metal flask 7 over a fixed 60 s
   (base GAMMA `boost_time` 1800), beer 6 (% psy health). Item prices are out of scope. Reasoning: `docs/history.md`, "1.2.0 balance".
 - Calm regen: Psy Stress Remake 4.3 %/in-game hour (10 real min); base Psy rework ~17 %/real minute (calculated), so the
@@ -78,7 +76,7 @@ In `mod.json`, readme title + history, script header, ltx header, both text file
 - "drinks and radiation item rebalancing" is enabled only in `v31.1 - radiation rework`.
 
 ## Open items
-- 1.2.0 values are calculated, not tested in game. The `sapr` autotest has the new values, not run yet.
+- 1.2.0 amounts and 1.3.0 presets are calculated, not tested in game. The `sapr` autotest is adapted to 1.3.0, not run yet.
 - 0.1.0 built, not tested in game. Check: log `[PsyRelief] 14 listed items restore psy health` (0.2.0 text) and
   `loaded: psy health via arszi_psy`; smokes show no radiation row; psy rises while smoking (debug log).
 - Not checked yet: DLTX `!key` removal really drops the radiation booster in game; tooltip under UI Rework.
@@ -117,4 +115,5 @@ In `mod.json`, readme title + history, script header, ltx header, both text file
 - Not tested in game. GRIP art is redistributed edited: credit Kos; ask Kos / check GRIP's permissions before a public release.
 
 ## More detail (read only the section the task needs)
+- `docs/notes.md`: "Balance preset" (approved numbers, effect in play)
 - `docs/history.md` (versions, build progress, test runs, regression plans): "Tests"

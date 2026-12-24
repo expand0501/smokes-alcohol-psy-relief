@@ -13,7 +13,7 @@ radiation. Alcohol keeps its radiation restore and also restores psy health.
 - Smokes and alcohol restore psy health gradually while the item's effect lasts; several items stack.
 - Smokes and alcohol added by other mods are detected automatically.
 - While drunk, each half-second check boosts a net psy gain or refunds part of a net loss. Item doses get a separate restore bonus.
-- Separate strength presets for smokes and alcohol in MCM (Light / Mild / Medium / Potent / Strong).
+- One balance preset in MCM (Easy / Normal / Hard); "Custom balance" shows a slider for every value.
 - Tooltip row in the item's stats block: how much psy health one use restores.
 - No game file replaced (DLTX), no per-frame work while nothing is being restored and you are sober.
 
@@ -53,7 +53,7 @@ do not use it commercially and keep the same license.
 - Курево и алкоголь постепенно восстанавливают пси-здоровье, пока действует предмет; эффекты складываются.
 - Курево и алкоголь из других модов определяются автоматически.
 - Каждые полсекунды опьянение усиливает итоговый прирост пси-здоровья или возвращает часть итоговой потери. Восстановление от предметов получает отдельный бонус.
-- Отдельные пресеты силы для курева и алкоголя в MCM (Слабо / Умеренно / Средне / Крепко / Сильно).
+- Один пресет баланса в MCM (Лёгкий / Обычный / Сложный); «Своя настройка баланса» открывает ползунки для каждого значения.
 - Строка в характеристиках предмета: сколько пси-здоровья даёт одно использование.
 - Игровые файлы не заменяются (DLTX), без нагрузки каждый кадр, пока ничего не восстанавливается и вы трезвы.
 

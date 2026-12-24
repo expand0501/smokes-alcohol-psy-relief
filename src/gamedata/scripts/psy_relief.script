@@ -1,5 +1,5 @@
 --------------------------------------------------------------------------------
--- Smokes and Alcohol Psy Relief by Expand  v1.2.0  (for G.A.M.M.A.)
+-- Smokes and Alcohol Psy Relief by Expand  v1.3.0  (for G.A.M.M.A.)
 --
 -- Smokes restore psy health instead of radiation; alcohol keeps its radiation
 -- restore and also restores psy health. Being drunk boosts psy restore and
@@ -7,19 +7,21 @@
 --
 -- - Smokes get boost_radiation_restore = 0 in mod_system_zzz_psy_relief.ltx (DLTX).
 -- - [psy_relief_items] in the same file lists known items: kind (smoke /
---   alcohol / none), psy health per use at the Medium preset, optional time.
+--   alcohol / none), psy health per use at 100% (Normal), optional time.
 -- - Other items are detected from their final config (auto-detect option):
 --   smoke = use_sound "inv_smoke" or required_tool box_matches, without an own
 --   psy booster (joint/marijuana have one); alcohol = eat_alcohol > 0 and a
 --   drink (kind i_drink or a drink use_sound), excluding kind i_medical.
 --   They get the amounts from [psy_relief_auto]. Their radiation restore (if
 --   any) cannot be removed by script.
--- - On item use the amount (x the kind's MCM preset) is restored gradually over
+-- - On item use the amount (x the kind's balance value) is restored gradually over
 --   the item's boost_time. Doses stack.
 -- - Drunkenness = engine alcohol level 0..1 (conditions():GetAlcohol() or
 --   game.get_actor_alcohol()). Each tick boosts a net psy gain or refunds part of a net loss.
 --   Item doses get their own restore bonus. Both modifiers scale with
---   drunkenness and the corresponding MCM slider.
+--   drunkenness.
+-- - Balance: one preset (presets below); the MCM sliders count only with
+--   "Custom balance" on.
 -- - A tick (TICK_MS) runs only while a dose is active or the actor is drunk
 --   (actor_on_update registered on demand); otherwise no per-frame work.
 -- - Psy health goes through arszi_psy.get/change_psy_health (G.A.M.M.A. Psy
@@ -37,26 +39,28 @@ local MCM_ID = "psy_relief"
 local ITEMS_SECTION = "psy_relief_items"
 local AUTO_SECTION = "psy_relief_auto"
 
+-- luacheck: globals defaults presets
 -- defaults (used without MCM)
-local defaults = {
+defaults = {
 	enabled          = true,
-	smoke_preset     = "medium",
-	alcohol_preset   = "medium",
+	balance          = "normal",
+	custom_balance   = false,
+	smoke_restore    = 100,   -- % of the per-item amounts
+	alcohol_restore  = 100,   -- % of the per-item amounts
 	auto_detect      = true,
 	drunk_enabled    = true,
-	drunk_restore    = 75,    -- % extra psy restore at full drunkenness (slider, moved by its MCM preset)
-	drunk_protection = 50,    -- % of psy loss given back at full drunkenness (slider, moved by its MCM preset)
+	drunk_restore    = 75,    -- % extra psy restore at full drunkenness
+	drunk_protection = 50,    -- % of psy loss given back at full drunkenness
 	tooltip          = true,
 	debug            = false,
 }
 
--- strength presets: multiplier of the per-item amounts
-local PRESETS = {
-	light  = 0.6,
-	mild   = 0.8,
-	medium = 1.0,
-	potent = 1.3,
-	strong = 1.6,
+-- Balance values per preset; Normal is the defaults table.
+presets = {
+	easy   = { smoke_restore = 130, alcohol_restore = 130, drunk_restore = 100, drunk_protection = 70 },
+	normal = { smoke_restore = defaults.smoke_restore, alcohol_restore = defaults.alcohol_restore,
+		drunk_restore = defaults.drunk_restore, drunk_protection = defaults.drunk_protection },
+	hard   = { smoke_restore = 70, alcohol_restore = 70, drunk_restore = 50, drunk_protection = 30 },
 }
 
 local TICK_MS = 500          -- restore / drunk check interval while active
@@ -76,7 +80,7 @@ local sformat, smatch, sfind, slower = string.format, string.match, string.find,
 
 -- settings
 local enabled = defaults.enabled
-local mul = { smoke = PRESETS.medium, alcohol = PRESETS.medium }
+local mul = { smoke = defaults.smoke_restore / 100, alcohol = defaults.alcohol_restore / 100 }
 local auto_detect = defaults.auto_detect
 local drunk_enabled = defaults.drunk_enabled
 local drunk_restore = defaults.drunk_restore / 100
@@ -120,23 +124,32 @@ local function get_config(key)
 	return defaults[key]
 end
 
-local function preset_mul(key)
-	local p = get_config(key)
-	return PRESETS[p] or PRESETS[defaults[key]]
+-- Saved sliders don't count without custom_balance: MCM doesn't update
+-- hidden ones when a preset is picked.
+local function balance_values()
+	if not get_config("custom_balance") then
+		return presets[get_config("balance")] or presets.normal
+	end
+	local values = {}
+	for key, default in pairs(presets.normal) do
+		values[key] = max(0, tonumber(get_config(key)) or default)
+	end
+	return values
 end
 
 local function apply_options()
 	enabled = get_config("enabled") and true or false
-	mul.smoke = preset_mul("smoke_preset")
-	mul.alcohol = preset_mul("alcohol_preset")
+	local values = balance_values()
+	mul.smoke = values.smoke_restore / 100
+	mul.alcohol = values.alcohol_restore / 100
 	local ad = get_config("auto_detect") and true or false
 	if ad ~= auto_detect then
 		auto_cache = {}
 	end
 	auto_detect = ad
 	drunk_enabled = get_config("drunk_enabled") and true or false
-	drunk_restore = max(0, tonumber(get_config("drunk_restore")) or defaults.drunk_restore) / 100
-	drunk_protection = min(MAX_PROTECTION, max(0, (tonumber(get_config("drunk_protection")) or defaults.drunk_protection) / 100))
+	drunk_restore = values.drunk_restore / 100
+	drunk_protection = min(MAX_PROTECTION, values.drunk_protection / 100)
 	tooltip = get_config("tooltip") and true or false
 	debug = get_config("debug") and true or false
 end
@@ -232,7 +245,7 @@ local function get_item(sec)
 	return it or nil
 end
 
--- psy health one use of the item restores (preset applied, 0..1), nil if none
+-- psy health one use of the item restores (balance applied, 0..1), nil if none
 local function item_amount(sec)
 	local it = get_item(sec)
 	if not it then return nil end
@@ -474,7 +487,7 @@ end
 local function build_line(sec)
 	if not (enabled and tooltip) then return nil end
 	local amount, it = item_amount(sec)
-	if not amount then return nil end
+	if not amount or amount <= 0 then return nil end
 	init_colors()
 	local gc = game.translate_string
 	return clr_bul .. "  \149 " .. clr_txt .. " " .. gc("st_psy_relief_tt") .. ": " .. clr_val .. "+" .. fmt_pct(amount)

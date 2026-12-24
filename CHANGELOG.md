@@ -1,5 +1,13 @@
 # Changelog - Smokes and Alcohol Psy Relief by Expand
 
+- 1.3.0: one balance preset for the whole mod.
+  - "Balance preset" (Easy / Normal / Hard) replaces the four presets. Smokes and alcohol restore 130 / 100 / 70% of the
+    item amounts, extra psy restore when fully drunk +100 / 75 / 50%, psy loss given back 70 / 50 / 30%.
+  - Normal = the old defaults (Medium), so nothing changes for players who kept them.
+  - The sliders are hidden behind "Custom balance" (off). New sliders for smokes and alcohol, 0-200%.
+  - Strengths and sliders changed earlier stop counting. With "Custom balance" on, the old drunk sliders count again;
+    the smokes and alcohol sliders are new and start at 100%.
+  - MCM older than 1.7.1 is no longer supported (GAMMA ships 1.7.1).
 - 1.2.0: balance update.
   - Smokes restore more psy health at Medium: Marlboro 5 -> 7%, Lucky Strike 6 -> 8%, Russian brand 4 -> 6%, Soviet
     cigarettes 8 / 9 / 10 -> 10 / 11 / 12%, Cuban cigar 12 -> 16%, Russian tobacco 9 -> 11%, hand-rolling tobacco

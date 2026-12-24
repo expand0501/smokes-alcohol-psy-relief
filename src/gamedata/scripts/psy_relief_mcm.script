@@ -4,72 +4,78 @@
 -- Settings are read by psy_relief.script.
 --------------------------------------------------------------------------------
 
--- drunk effects: presets move the sliders below them (MCM 1.7.1+ "preset" widget,
--- pending until "Accept"); older MCM shows only the sliders.
--- psy_relief.script reads only the sliders.
-local DRUNK_LEVELS = { "light", "mild", "medium", "potent", "strong" }
-local DRUNK_RESTORE = { light = 25, mild = 50, medium = 75, potent = 100, strong = 150 }
-local DRUNK_PROTECTION = { light = 30, mild = 40, medium = 50, potent = 60, strong = 70 }
+-- luacheck: globals psy_relief ui_mcm RegisterScriptCallback
 
-local function drunk_list(prefix)
-	local t = {}
-	for i = 1, #DRUNK_LEVELS do
-		local k = DRUNK_LEVELS[i]
-		t[i] = { k, prefix .. k }
-	end
-	return t
+local menu    -- main menu object; it holds the MCM window
+local drawing -- the page is being drawn, up to the first slider
+
+local function on_main_menu(mm)
+	menu = mm
 end
 
-local function drunk_presets(slider, values)
-	local p = {}
-	for k, v in pairs(values) do
-		p[k] = { [slider] = v }
-	end
-	return p
+local function start_drawing()
+	drawing = true
+	return true
 end
 
-local function strength_list()
-	return {
-		{ "light",  "psy_relief_light" },
-		{ "mild",   "psy_relief_mild" },
-		{ "medium", "psy_relief_medium" },
-		{ "potent", "psy_relief_potent" },
-		{ "strong", "psy_relief_strong" },
-	}
+-- Sliders are shown while the checkbox is ticked on the page, applied or not.
+local function custom()
+	drawing = false
+	local dlg, shown = menu and menu.mcm_dlg
+	if dlg then shown = dlg:GetCurrentValue("psy_relief", "custom_balance", { val = 1 }) end
+	if shown == nil then shown = ui_mcm.get("psy_relief/custom_balance") end
+	return shown
+end
+
+-- MCM fills only visible sliders from a picked preset. Fill the hidden ones too, so that the checkbox
+-- starts from the preset. The Default button (it changes values while drawing) resets all of them.
+local function on_preset(_, _, name)
+	local dlg = menu and menu.mcm_dlg
+	if not dlg or (not drawing and custom()) then return end
+	for key, value in pairs(psy_relief.presets[name] or {}) do
+		dlg:CacheValue("psy_relief", key, value, dlg:GetOption("psy_relief/" .. key))
+	end
+end
+
+-- Redraws the open page inside the click. Safe for a checkbox only: the engine doesn't touch it after
+-- its click callback (CUICheckButton::OnMouseDown); a normal button would crash.
+local function on_custom_click()
+	local dlg = menu and menu.mcm_dlg
+	if drawing or not dlg or dlg.last_path ~= "psy_relief" then return end
+	local pos = dlg.scroll_opt:GetCurrentScrollPos()
+	dlg:Reset_opt(dlg.last_curr_tree, dlg.last_path)
+	dlg.scroll_opt:SetScrollPos(pos)
 end
 
 function on_mcm_load()
-	local menu = {
+	RegisterScriptCallback("main_menu_on_init", on_main_menu) -- MCM loads its options before the menu sends it
+	local defaults = psy_relief.defaults
+	return {
 		id = "psy_relief", sh = true, gr = {
 			{ id = "title", type = "slide", link = "ui_options_slider_radio", text = "ui_mcm_psy_relief_title", size = {512, 50}, spacing = 20 },
 			{ id = "author", type = "desc", text = "ui_mcm_psy_relief_author", clr = {255, 160, 160, 160} },
 			{ id = "desc", type = "desc", text = "ui_mcm_psy_relief_desc" },
-			{ id = "enabled", type = "check", val = 1, def = true },
+			{ id = "enabled", type = "check", val = 1, def = defaults.enabled },
+			{ id = "auto_detect", type = "check", val = 1, def = defaults.auto_detect },
+			{ id = "drunk_enabled", type = "check", val = 1, def = defaults.drunk_enabled },
 
-			{ id = "strength_title", type = "title", text = "ui_mcm_psy_relief_strength_title", align = "l", clr = {255, 200, 200, 200} },
-			{ id = "smoke_preset", type = "list", val = 0, def = "medium", content = strength_list() },
-			{ id = "alcohol_preset", type = "list", val = 0, def = "medium", content = strength_list() },
-			{ id = "auto_detect", type = "check", val = 1, def = true },
-
-			{ id = "drunk_title", type = "title", text = "ui_mcm_psy_relief_drunk_title", align = "l", clr = {255, 200, 200, 200} },
-			{ id = "drunk_enabled", type = "check", val = 1, def = true },
-			{ id = "drunk_restore_preset", type = "preset", val = 0, def = "medium", content = drunk_list("psy_relief_dr_"), presets = drunk_presets("drunk_restore", DRUNK_RESTORE) },
-			{ id = "drunk_restore", type = "track", val = 2, min = 0, max = 300, step = 5, def = 75, prec = 0 },
-			{ id = "drunk_protection_preset", type = "preset", val = 0, def = "medium", content = drunk_list("psy_relief_dp_"), presets = drunk_presets("drunk_protection", DRUNK_PROTECTION) },
-			{ id = "drunk_protection", type = "track", val = 2, min = 0, max = 90, step = 5, def = 50, prec = 0 },
+			{ id = "balance_title", type = "title", text = "ui_mcm_psy_relief_balance_title", align = "l", clr = {255, 200, 200, 200} },
+			{ id = "balance", type = "preset", val = 0, def = defaults.balance, content = {
+				{ "easy", "psy_relief_easy" },
+				{ "normal", "psy_relief_normal" },
+				{ "hard", "psy_relief_hard" },
+			}, presets = psy_relief.presets, precondition = { start_drawing }, on_selection_functor = { on_preset } },
+			{ id = "custom_balance", type = "check", val = 1, def = defaults.custom_balance, on_selection_functor = { on_custom_click } },
+			{ id = "smoke_restore", type = "track", val = 2, min = 0, max = 200, step = 5, def = defaults.smoke_restore, prec = 0, precondition = { custom } },
+			{ id = "alcohol_restore", type = "track", val = 2, min = 0, max = 200, step = 5, def = defaults.alcohol_restore, prec = 0, precondition = { custom } },
+			{ id = "drunk_restore", type = "track", val = 2, min = 0, max = 300, step = 5, def = defaults.drunk_restore, prec = 0, precondition = { custom } },
+			{ id = "drunk_protection", type = "track", val = 2, min = 0, max = 90, step = 5, def = defaults.drunk_protection, prec = 0, precondition = { custom } },
 
 			{ id = "display_title", type = "title", text = "ui_mcm_psy_relief_display_title", align = "l", clr = {255, 200, 200, 200} },
-			{ id = "tooltip", type = "check", val = 1, def = true },
+			{ id = "tooltip", type = "check", val = 1, def = defaults.tooltip },
 
 			{ id = "debug_title", type = "title", text = "ui_mcm_psy_relief_debug_title", align = "l", clr = {255, 200, 200, 200} },
-			{ id = "debug", type = "check", val = 1, def = false },
+			{ id = "debug", type = "check", val = 1, def = defaults.debug },
 		}
 	}
-	-- get_gui() and the preset widget were added in MCM 1.7.1.
-	if not (ui_mcm and type(ui_mcm.get_gui) == "function") then
-		for i = #menu.gr, 1, -1 do
-			if menu.gr[i].type == "preset" then table.remove(menu.gr, i) end
-		end
-	end
-	return menu
 end

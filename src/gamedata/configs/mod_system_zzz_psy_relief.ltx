@@ -1,4 +1,4 @@
-; Smokes and Alcohol Psy Relief by Expand 1.2.0 (for G.A.M.M.A.)
+; Smokes and Alcohol Psy Relief by Expand 1.3.0 (for G.A.M.M.A.)
 ;
 ; 1) Smokes no longer restore radiation: their boost_radiation_restore is set to 0 (the engine applies a
 ;    booster only when its value is above 0). Not "!boost_radiation_restore": a key deleted with DLTX falls
@@ -8,8 +8,8 @@
 ;    Alcohol keeps its radiation restore.
 ;
 ; 2) [psy_relief_items]: known items that restore psy health, read by psy_relief.script.
-;    item_section = kind, psy health per use at the "Medium" preset (0..1, 0.05 = 5%)[, restore time in seconds]
-;    kind: smoke or alcohol (each kind has its own strength preset in MCM), or none (never restores psy).
+;    item_section = kind, psy health per use on "Normal" (100%) (0..1, 0.05 = 5%)[, restore time in seconds]
+;    kind: smoke or alcohol (each kind has its own balance value), or none (never restores psy).
 ;    Without a restore time the item's own boost_time is used (the time its booster lasts).
 ;    Other mods can add or change items with DLTX in their own mod_system_*.ltx:
 ;        ![psy_relief_items]
@@ -71,6 +71,6 @@ beer                 = alcohol, 0.06
 yadylin              = none
 
 [psy_relief_auto]
-; psy health per use at the "Medium" preset for auto-detected items
+; psy health per use on "Normal" (100%) for auto-detected items
 smoke                = 0.07
 alcohol              = 0.07

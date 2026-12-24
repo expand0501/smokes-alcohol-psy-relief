@@ -3,6 +3,14 @@
 Suite `sapr`: runner `tools\autotest\mod\gamedata\scripts\zzz_claude_autotest_sapr.script` (flag `-claudesapr=`,
 log `F:\Anomaly\appdata\logs\claude_autotest_sapr.log`). Written 2026-11-26.
 
+## 1.3.0 (one balance preset; suite updated, not run yet)
+
+- Offline: `tools\lua-test\mcm_balance_test.lua` runs the MCM page with MCM's own code (presets, checkbox, Default, Reset).
+- `basics`: 17 menu entries, `defaults` / `presets` tables. `presets`: every preset, saved sliders ignored while
+  "Custom balance" is off, custom sliders independent.
+- By hand: pick Easy and Hard, Accept, compare the Marlboro tooltip (9.1% / 4.9%); tick "Custom balance": four sliders
+  appear at once with the preset's values; names and hints in English and Russian.
+
 ## 1.2.0 (balance values; suite updated, not run yet)
 
 - `basics`: item list with the new amounts, metal flask time 60 s instead of its boost_time, drunk restore presets
@@ -62,11 +70,11 @@ log `F:\Anomaly\appdata\logs\claude_autotest_sapr.log`). Written 2026-11-26.
 ## Scenarios (all in one launch, save `claude_test`)
 | Scenario | What it proves |
 |---|---|
-| `basics` | loaded, version 1.0.2 (script header + both text files), internals and 6 callbacks found, defaults / presets / auto amounts = runner's copy, item list = ltx (kind, amount, time = boost_time), DLTX: 9 smokes with `boost_radiation_restore` missing or <= 0 (a deleted key inherits `[booster]`'s 0.0), vodka keeps it, psy via `arszi_psy`, alcohol API on, tooltip wrappers, MCM menu (18 entries, defaults, drunk presets 50..200 / 30..70, preset widget), all eng strings, rus ids + cp1251, no tick while idle |
+| `basics` | loaded, version 1.0.2 (script header + both text files), internals and 6 callbacks found, defaults / presets / auto amounts = runner's copy, item list = ltx (kind, amount, time = boost_time), DLTX: 9 smokes with `boost_radiation_restore` missing or <= 0 (a deleted key inherits `[booster]`'s 0.0), vodka keeps it, psy via `arszi_psy`, alcohol API on, tooltip wrappers, MCM menu (17 entries, defaults, balance presets, preset widget), all eng strings, rus ids + cp1251, no tick while idle |
 | `smoke_dose` | real cigarette: debug line (7.0%, boost_time, 1 dose), no radiation booster, gradual rate = 7% / boost_time, all 7% delivered, psy rose by that, tick off afterwards |
 | `alcohol` | real vodka, drunk effects off: 7.0%, radiation booster kept, alcohol level rises, exactly 7% delivered, tick off although drunk |
 | `stack` | cigarettes + cigar + Stolichnaya = 3 doses, 32% total; 18 doses -> 16 (last 3 merged); clear_doses |
-| `presets` | 5 steps x2 kinds via `stat_value` (independent), unknown values -> Medium, real Soviet cigar at Strong (16%), real Stolichnaya at Light (5.4%) |
+| `presets` | Easy / Normal / Hard via `stat_value` and the drunk values, unknown preset -> Normal, saved sliders ignored without `custom_balance`, custom sliders independent, real Soviet cigarette on Hard (7%), real Stolichnaya on Easy (11.7%) |
 | `drunk` | alcohol 0.5: tick starts from `on_option_change`; psy loss given back x0.5x0.5, gain raised x1.0x0.5; protection 90 at alcohol 1 (cap 0.9); slider 200 clamped to 0.9, 300 restore; dose x (1 + alcohol); sober -> tick off |
 | `drunk_off` | switch off: no tick from alcohol, loss not given back, vodka gives exactly 7%; sliders 0/0 = off; negative sliders -> 0 |
 | `disabled` | master switch off: no dose, nothing restored, stat value 0; on again: dose; off during a dose: cleared, restore stops |

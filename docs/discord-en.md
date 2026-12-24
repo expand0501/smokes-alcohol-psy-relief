@@ -7,7 +7,7 @@ A smoke break or a drink calms the nerves, it doesn't flush radiation. Smokes no
 - **Being drunk helps:** all psy restore is raised and part of every psy loss is given back, scaling with how drunk you are. It can't save you from one lethal psy hit.
 - Tooltip row in the item's stats block shows how much psy health one use restores.
 - Smokes and alcohol from other mods are detected automatically. MCM configurable.
-- Strength presets (Light / Mild / Medium / Potent / Strong) for smokes and for alcohol are MCM configurable. The drunk bonus and protection each have their own preset, slider and on/off switch in MCM.
+- One balance preset in MCM (Easy / Normal / Hard). "Custom balance" shows a slider for every value; the drunk effects have their own on/off switch.
 - No game files replaced (DLTX). No per-frame work while you are sober and nothing is restoring.
 
 ## Install / remove

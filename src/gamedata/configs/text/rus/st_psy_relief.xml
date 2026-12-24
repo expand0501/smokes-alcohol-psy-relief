@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="windows-1251"?>
 
-<!-- Smokes and Alcohol Psy Relief by Expand 1.2.0 -->
+<!-- Smokes and Alcohol Psy Relief by Expand 1.3.0 -->
 <string_table>
 	<string id="ui_mcm_menu_psy_relief">
 		<text>Курево и выпивка помогают психике</text>
@@ -21,106 +21,67 @@
 		<text>Главный выключатель восстановления пси-здоровья и строки в подсказке. Курево не выводит радиацию даже при выключенном моде (это изменение в конфиге).</text>
 	</string>
 
-	<string id="ui_mcm_psy_relief_strength_title">
-		<text>Сила эффекта</text>
-	</string>
-	<string id="ui_mcm_psy_relief_smoke_preset">
-		<text>Курево: восстановление пси</text>
-	</string>
-	<string id="ui_mcm_psy_relief_smoke_preset_desc">
-		<text>Сколько пси-здоровья восстанавливает курево. Одна сигарета Marlboro даёт: Слабо — 4,2%, Умеренно — 5,6%, Средне — 7%, Крепко — 9,1%, Сильно — 11,2% пси-здоровья. Остальное курево меняется так же (кубинская сигара на «Средне» — 16%). Действует со следующего перекура.</text>
-	</string>
-	<string id="ui_mcm_psy_relief_alcohol_preset">
-		<text>Алкоголь: восстановление пси</text>
-	</string>
-	<string id="ui_mcm_psy_relief_alcohol_preset_desc">
-		<text>Сколько пси-здоровья восстанавливает алкоголь. Один глоток водки «Столичная» даёт: Слабо — 5,4%, Умеренно — 7,2%, Средне — 9%, Крепко — 11,7%, Сильно — 14,4% пси-здоровья. Остальной алкоголь меняется так же (пиво на «Средне» — 6%). Действует со следующего глотка.</text>
-	</string>
-	<string id="ui_mcm_lst_psy_relief_light">
-		<text>Слабо</text>
-	</string>
-	<string id="ui_mcm_lst_psy_relief_mild">
-		<text>Умеренно</text>
-	</string>
-	<string id="ui_mcm_lst_psy_relief_medium">
-		<text>Средне</text>
-	</string>
-	<string id="ui_mcm_lst_psy_relief_potent">
-		<text>Крепко</text>
-	</string>
-	<string id="ui_mcm_lst_psy_relief_strong">
-		<text>Сильно</text>
-	</string>
-
 	<string id="ui_mcm_psy_relief_auto_detect">
 		<text>Находить курево и алкоголь из других модов</text>
 	</string>
 	<string id="ui_mcm_psy_relief_auto_detect_desc">
-		<text>Курево и алкоголь из других модов тоже восстанавливают пси-здоровье: курево 7%, алкоголь 7% за использование (на «Средне»). Их выведение радиации, если оно есть, не убирается.</text>
+		<text>Курево и алкоголь из других модов тоже восстанавливают пси-здоровье: курево 7%, алкоголь 7% за использование (на «Обычном»). Их выведение радиации, если оно есть, не убирается.</text>
 	</string>
 
-	<string id="ui_mcm_psy_relief_drunk_title">
-		<text>Опьянение</text>
-	</string>
 	<string id="ui_mcm_psy_relief_drunk_enabled">
 		<text>Пси-эффекты опьянения</text>
 	</string>
 	<string id="ui_mcm_psy_relief_drunk_enabled_desc">
 		<text>Каждые полсекунды опьянение усиливает итоговый прирост пси-здоровья или возвращает часть итоговой потери. Восстановление от предметов получает отдельный бонус. Выкл.: оба эффекта отключаются, предметы восстанавливают обычное количество пси-здоровья.</text>
 	</string>
-	<string id="ui_mcm_psy_relief_drunk_restore_preset">
-		<text>Опьянение: доп. восстановление пси</text>
+
+	<string id="ui_mcm_psy_relief_balance_title">
+		<text>Баланс</text>
 	</string>
-	<string id="ui_mcm_psy_relief_drunk_restore_preset_desc">
-		<text>Задаёт значение ползунка ниже. При полном опьянении +100% удваивает итоговый прирост пси-здоровья за полсекунды и восстановление от предметов. Бонус зависит от степени опьянения.</text>
+	<string id="ui_mcm_psy_relief_balance">
+		<text>Пресет баланса</text>
+	</string>
+	<string id="ui_mcm_psy_relief_balance_desc">
+		<text>Насколько курево, алкоголь и опьянение помогают психике. Лёгкий: сигарета Marlboro даёт 9,1% пси-здоровья, а полное опьянение возвращает 70% потерь пси. Обычный: 7% и 50%. Сложный: 4,9% и 30%, поэтому слабые сигареты могут лишь замедлить потерю пси.</text>
+	</string>
+	<string id="ui_mcm_lst_psy_relief_easy">
+		<text>Лёгкий</text>
+	</string>
+	<string id="ui_mcm_lst_psy_relief_normal">
+		<text>Обычный</text>
+	</string>
+	<string id="ui_mcm_lst_psy_relief_hard">
+		<text>Сложный</text>
+	</string>
+	<string id="ui_mcm_psy_relief_custom_balance">
+		<text>Своя настройка баланса</text>
+	</string>
+	<string id="ui_mcm_psy_relief_custom_balance_desc">
+		<text>Выкл.: всё решает пресет. Вкл.: появляются ползунки и решают они.</text>
+	</string>
+	<string id="ui_mcm_psy_relief_smoke_restore">
+		<text>Курево: восстановление пси (%)</text>
+	</string>
+	<string id="ui_mcm_psy_relief_smoke_restore_desc">
+		<text>Сколько пси-здоровья восстанавливает курево. При 100 сигарета Marlboro даёт 7%, кубинская сигара — 16%; остальное курево меняется так же. 0 = нисколько. Действует со следующего перекура.</text>
+	</string>
+	<string id="ui_mcm_psy_relief_alcohol_restore">
+		<text>Алкоголь: восстановление пси (%)</text>
+	</string>
+	<string id="ui_mcm_psy_relief_alcohol_restore_desc">
+		<text>Сколько пси-здоровья восстанавливает алкоголь. При 100 глоток водки «Столичная» даёт 9%, пиво — 6%; остальной алкоголь меняется так же. 0 = нисколько. Действует со следующего глотка.</text>
 	</string>
 	<string id="ui_mcm_psy_relief_drunk_restore">
-		<text>Доп. восстановление пси при полном опьянении (%)</text>
+		<text>Опьянение: доп. восстановление пси (%)</text>
 	</string>
 	<string id="ui_mcm_psy_relief_drunk_restore_desc">
-		<text>Бонус при полном опьянении. Усиливает итоговый прирост пси-здоровья за полсекунды и отдельно восстановление от предметов. Бонус зависит от степени опьянения. 100 = вдвое. 0 = выкл.</text>
-	</string>
-	<string id="ui_mcm_psy_relief_drunk_protection_preset">
-		<text>Опьянение: пси-защита</text>
-	</string>
-	<string id="ui_mcm_psy_relief_drunk_protection_preset_desc">
-		<text>Задаёт значение ползунка ниже. При полном опьянении 50% возвращают половину итоговой потери пси-здоровья за полсекунды. Доля возврата зависит от степени опьянения.</text>
+		<text>Бонус к любому восстановлению пси при полном опьянении; при лёгком он меньше. 100 = вдвое. 0 = выкл.</text>
 	</string>
 	<string id="ui_mcm_psy_relief_drunk_protection">
-		<text>Возврат потери пси при полном опьянении (%)</text>
+		<text>Опьянение: возврат потерь пси (%)</text>
 	</string>
 	<string id="ui_mcm_psy_relief_drunk_protection_desc">
-		<text>Доля итоговой потери пси-здоровья, которая возвращается каждые полсекунды при полном опьянении. Доля зависит от степени опьянения. Смертельный удар может убить до проверки. 0 = выкл.</text>
-	</string>
-	<string id="ui_mcm_lst_psy_relief_dr_light">
-		<text>Слабо (+25%)</text>
-	</string>
-	<string id="ui_mcm_lst_psy_relief_dr_mild">
-		<text>Умеренно (+50%)</text>
-	</string>
-	<string id="ui_mcm_lst_psy_relief_dr_medium">
-		<text>Средне (+75%)</text>
-	</string>
-	<string id="ui_mcm_lst_psy_relief_dr_potent">
-		<text>Крепко (+100%)</text>
-	</string>
-	<string id="ui_mcm_lst_psy_relief_dr_strong">
-		<text>Сильно (+150%)</text>
-	</string>
-	<string id="ui_mcm_lst_psy_relief_dp_light">
-		<text>Слабо (30%)</text>
-	</string>
-	<string id="ui_mcm_lst_psy_relief_dp_mild">
-		<text>Умеренно (40%)</text>
-	</string>
-	<string id="ui_mcm_lst_psy_relief_dp_medium">
-		<text>Средне (50%)</text>
-	</string>
-	<string id="ui_mcm_lst_psy_relief_dp_potent">
-		<text>Крепко (60%)</text>
-	</string>
-	<string id="ui_mcm_lst_psy_relief_dp_strong">
-		<text>Сильно (70%)</text>
+		<text>Какая доля каждой потери пси возвращается при полном опьянении; при лёгком она меньше. Смертельный удар всё равно может убить. 0 = выкл.</text>
 	</string>
 
 	<string id="ui_mcm_psy_relief_display_title">
